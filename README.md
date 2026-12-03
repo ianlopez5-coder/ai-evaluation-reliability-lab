@@ -25,3 +25,7 @@ We combine proprietary evaluation tools with human judgment to identify potentia
 We welcome enquiries from AI companies, chatbot developers and businesses deploying AI-powered customer support.
 
 **Know what to investigate. Improve what comes next.**
+
+### Proprietary rights notice
+
+This repository is a marketing showcase only. No open-source licence is granted. Copyright in eligible original material is reserved by its respective rights holders. Nothing here grants access to or a licence for the proprietary evaluation engine, scoring methods, datasets, or internal documentation. Public viewing and platform-permitted forking do not grant additional commercial reuse or redistribution rights. Third-party material remains subject to its applicable terms.
