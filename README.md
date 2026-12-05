@@ -2,7 +2,7 @@
 
 **Independent AI Response Quality Assurance**
 
-Based in Kenya, we help businesses assess the quality, reliability and potential risks of AI-generated customer responses.
+We help businesses worldwide assess the quality, reliability and potential risks of AI-generated customer responses.
 
 ### Our services
 
