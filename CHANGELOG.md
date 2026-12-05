@@ -1,5 +1,15 @@
 # Development changelog
 
+## 2026-12-05 · Client experience: sample deliverables
+
+- Added an illustrative sample report and downloadable CSV scorecard using public demonstration scenarios only.
+- Linked sample deliverables from the homepage and agent discovery page. No evaluator or client data is included.
+
+## 2026-12-05 · Phase 1 discovery clarity
+
+- Expanded the catalogue with individual service links, proposed scopes, deliverables, and explicit quote-on-request pricing.
+- Clarified operator approval, human scoping, non-binding enquiries and proprietary boundaries across public discovery resources.
+
 ## 2026-12-05 · Pilot enquiry improvements
 
 - Explained the pilot in terms of the policy and handoff decisions customer-support teams need to check.

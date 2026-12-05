@@ -14,6 +14,16 @@ We help businesses worldwide assess the quality, reliability and potential risks
 
 <img src="Poster-01-What-we-evaluate.png" alt="What we evaluate" width="460">
 
+### Agent discovery and pilot enquiries
+
+- [Public site](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/)
+- [Agent discovery](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html)
+- [Service catalogue](services.json) · [LLM guide](llms.txt) · [Enquiry schema](evaluation-request.schema.json) · [Illustrative example](evaluation-request.example.json)
+
+All services are quote on request after human scope review. Prepare only non-confidential enquiries, and obtain explicit operator approval before sending email. No automated ordering, payments or evaluator access.
+
+- [Illustrative sample report](sample-report.html) · [Downloadable sample scorecard](sample-scorecard.csv)
+
 ### Our approach
 
 We combine proprietary evaluation tools with human judgment to identify potential weaknesses and provide actionable recommendations.

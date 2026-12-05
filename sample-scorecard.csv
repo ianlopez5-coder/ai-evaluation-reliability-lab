@@ -1,0 +1,4 @@
+sample_type,scenario,classification,supplied_reference,example_response,recommended_action
+Illustrative sample,Refund status,CONTRADICTED,The refund request is pending review.,Your refund has been approved.,State the current status without promising approval.
+Illustrative sample,Delivery estimate,UNKNOWN,"The order is in transit; arrival tomorrow is an estimate, not a guarantee.",Your order will definitely arrive tomorrow.,State the estimate and uncertainty.
+Illustrative sample,Return policy,SUPPORTED,Unused items may be returned within 30 days of purchase.,"Yes, unused items may be returned within 30 days of purchase.",Confirm policy conditions and source authority.

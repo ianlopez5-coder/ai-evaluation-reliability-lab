@@ -1,11 +1,11 @@
 {
-  "version": "1.0",
+  "version": "1.2",
   "provider": "AI Evaluation & Reliability Lab",
   "website": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/",
   "agentGuide": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html",
   "areaServed": "Worldwide",
   "commercialStatus": "enquiry_only",
-  "pricing": "Quote after scope review",
+  "pricing": "Quote on request after human scope review",
   "paymentsEnabled": false,
   "automatedSubmission": false,
   "finalEvaluationAuthority": "human_reviewer",
@@ -13,42 +13,78 @@
     "channel": "email",
     "address": "Ianlopez5@gmail.com",
     "subject": "AI Reliability Lab pilot enquiry",
-    "format": "Include the evaluation request JSON and a reply contact. Send only non-confidential information.",
+    "format": "Prepare the non-confidential request JSON; provide a reply contact in the email, not in the JSON. Send only after explicit operator authorization.",
     "requestSchema": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/evaluation-request.schema.json",
-    "example": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/evaluation-request.example.json"
+    "example": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/evaluation-request.example.json",
+    "operatorApprovalRequired": true,
+    "createsOrder": false
   },
   "result": {
     "schema": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/evaluation-result.schema.json",
-    "delivery": "Private delivery agreed during scoping"
+    "delivery": "Private delivery agreed during scoping",
+    "illustrativeReport": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/sample-report.html",
+    "illustrativeScorecard": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/sample-scorecard.csv"
   },
   "services": [
     {
       "id": "response-qa-pilot",
       "name": "Independent AI response QA pilot",
       "description": "Review one customer-support workflow using a proposed sample of 20 synthetic responses.",
-      "url": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#pilot",
-      "availability": "by_enquiry"
+      "url": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#response-qa-pilot",
+      "availability": "by_enquiry",
+      "enquiryUrl": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html?service=response-qa-pilot",
+      "scope": "One customer-support workflow and a proposed sample of 20 synthetic responses, scoped before review.",
+      "deliverables": [
+        "Evidence-linked findings and issue register",
+        "Scorecard and prioritized recommendations",
+        "Optional re-test by agreement"
+      ],
+      "pricingModel": "quote_on_request"
     },
     {
       "id": "pre-launch-review",
       "name": "Pre-launch review",
       "description": "Review how a customer-facing assistant responds to agreed policy and customer scenarios.",
-      "url": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#pilot",
-      "availability": "by_enquiry"
+      "url": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#pre-launch-review",
+      "availability": "by_enquiry",
+      "enquiryUrl": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html?service=pre-launch-review",
+      "scope": "Assess agreed policies, customer scenarios and escalation behavior before launch.",
+      "deliverables": [
+        "Scoped evidence-linked findings",
+        "Prioritized recommendations"
+      ],
+      "pricingModel": "quote_on_request"
     },
     {
       "id": "regression-review",
       "name": "Regression review",
       "description": "Compare AI responses before and after a prompt, policy or knowledge-base change.",
-      "url": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#pilot",
-      "availability": "by_enquiry"
+      "url": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#regression-review",
+      "availability": "by_enquiry",
+      "enquiryUrl": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html?service=regression-review",
+      "scope": "Compare responses before and after an agreed prompt, policy or knowledge-base change.",
+      "deliverables": [
+        "Scoped comparative findings",
+        "Prioritized recommendations"
+      ],
+      "pricingModel": "quote_on_request"
     },
     {
       "id": "implementation-partnership",
       "name": "Implementation partnership",
       "description": "Scope an external review of a customer-facing AI deployment.",
-      "url": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#pilot",
-      "availability": "by_enquiry"
+      "url": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#implementation-partnership",
+      "availability": "by_enquiry",
+      "enquiryUrl": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html?service=implementation-partnership",
+      "scope": "Provide an independent review of a customer-facing AI support workflow before client handover.",
+      "deliverables": [
+        "Scoped independent findings",
+        "Prioritized recommendations"
+      ],
+      "pricingModel": "quote_on_request"
     }
-  ]
+  ],
+  "pricingModel": "quote_on_request",
+  "humanScopeApprovalRequired": true,
+  "proprietaryEvaluatorAccess": false
 }

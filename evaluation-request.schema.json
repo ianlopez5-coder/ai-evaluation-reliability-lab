@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/evaluation-request.schema.json",
   "title": "Evaluation enquiry",
+  "description": "Non-confidential draft for human scoping only. It does not create an order, submit an evaluation, approve a quote, or grant evaluator access. Reply contact belongs in the approved email rather than this JSON.",
   "type": "object",
   "properties": {
     "schemaVersion": {

@@ -1,14 +1,17 @@
 # AI Evaluation & Reliability Lab
 
-> Independent, human-led review of customer-facing AI responses for businesses worldwide. Pilot engagements are scoped by enquiry and quoted after review.
+> Independent, human-led review of customer-facing AI responses for businesses worldwide. All services are quote on request after human scope review.
 
 ## Discovery
 - [Agent discovery and pilot enquiry](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html): Steps for agents and a browser enquiry builder.
 - [Service catalogue](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/services.json): Stable service IDs, availability, and the enquiry channel.
 - [Evaluation request schema](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/evaluation-request.schema.json): Non-confidential pilot enquiry format.
-- [Example evaluation request](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/evaluation-request.example.json): Fictional sample.
+- [Example evaluation request](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/evaluation-request.example.json): Illustrative sample.
 - [Evaluation result schema](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/evaluation-result.schema.json): Evidence references, findings, and review authority.
-- [Synthetic demonstrations](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#example): Fictional examples with downloadable structured results.
+- [Synthetic demonstrations](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#example): Illustrative examples with downloadable structured results.
+
+- [Illustrative sample report](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/sample-report.html): Demonstration findings and recommendations, not a completed client assessment.
+- [Illustrative scorecard](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/sample-scorecard.csv): Downloadable example findings.
 
 ## Commercial terms
-Email Ianlopez5@gmail.com with a service ID, workflow, objective and reply contact. Use only non-confidential information. Agents need operator authorization to send email. Payments and automatic order submission are disabled. Human reviewers retain final evaluation authority.
+Email Ianlopez5@gmail.com with a service ID, workflow, objective and reply contact. Use only non-confidential information. Agents must present the draft for explicit operator authorization before sending email. The JSON does not create an order or payment obligation. No proprietary evaluator access is granted. Payments and automatic order submission are disabled. Human reviewers retain final evaluation authority.
