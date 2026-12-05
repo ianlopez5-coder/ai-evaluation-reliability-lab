@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "1.0",
+  "serviceId": "response-qa-pilot",
+  "workflow": "Order support chatbot",
+  "objective": "Check whether refund updates match the approved policy and order status.",
+  "dataClassification": "non-confidential"
+}

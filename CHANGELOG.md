@@ -1,0 +1,16 @@
+# Development changelog
+
+## 2026-12-05 · Agent discovery and pilot enquiries
+
+- Added agent discovery, a versioned service catalogue, `llms.txt`, request and result JSON schemas, and a fictional request fixture.
+- Added a browser-only pilot enquiry builder with JSON export and an email handoff to the existing Lab inbox.
+- Extended the existing synthetic demo with a downloadable, schema-shaped result for each scenario.
+- Improved mobile navigation, keyboard focus, homepage service metadata, and discovery through a sitemap. Preserved the original hero artwork with a smaller WebP for page loads.
+- Documented future x402, Coinbase Agentic.Market, MCP, and A2A integration and the approval gates for payment and private human-reviewed delivery.
+
+## Prior site baseline
+
+- `f9b1e20` Published the redesigned marketing site and interactive synthetic examples.
+- `bf626c4` Added the approved proprietary rights notice.
+- `403771c`, `8795df9` Routed pilot enquiries to email and added the visible address and copy control.
+- `dd2c76b`, `62fab0b` Updated the homepage and README to reflect worldwide positioning.

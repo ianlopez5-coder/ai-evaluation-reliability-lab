@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/evaluation-result.schema.json",
+  "title": "Evaluation result",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "serviceId": {
+      "enum": [
+        "response-qa-pilot",
+        "pre-launch-review",
+        "regression-review",
+        "implementation-partnership"
+      ]
+    },
+    "resultKind": {
+      "enum": [
+        "synthetic_example",
+        "human_review"
+      ]
+    },
+    "authority": {
+      "enum": [
+        "illustrative",
+        "human_reviewer"
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "properties": {
+          "claim": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "pattern": "\\S"
+          },
+          "status": {
+            "enum": [
+              "SUPPORTED",
+              "CONTRADICTED",
+              "UNKNOWN"
+            ]
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "\\S"
+            },
+            "maxItems": 30
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3000,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "claim",
+          "status",
+          "evidenceRefs",
+          "note"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "serviceId",
+    "resultKind",
+    "authority",
+    "findings"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "resultKind": {
+            "const": "human_review"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "authority": {
+            "const": "human_reviewer"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "authority": {
+            "const": "illustrative"
+          }
+        }
+      }
+    }
+  ]
+}

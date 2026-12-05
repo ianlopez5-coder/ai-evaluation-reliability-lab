@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent discovery and pilot enquiry | AI Evaluation &amp; Reliability Lab</title>
+<meta name="description" content="Discover human-led AI evaluation services, read the evaluation schemas, and prepare a pilot enquiry for the AI Evaluation &amp; Reliability Lab.">
+<link rel="canonical" href="https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html">
+<link rel="stylesheet" href="site.css">
+<script src="enquiry.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav-wrap"><div class="shell nav"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span><span>Reliability Lab<small>AI Evaluation &amp; Quality Assurance</small></span></a><a class="button secondary small" href="./#example">Try a demo</a></div></header>
+<main id="main" class="shell agent-page">
+<h1>Agent discovery <span>&amp; enquiries.</span></h1>
+<p class="lead">Find a human-led AI evaluation service, then prepare a scoped pilot enquiry for review. We work with teams worldwide and quote after scope review.</p>
+<div class="agent-grid">
+<section class="offer-main" aria-labelledby="enquiry-title">
+<h2 id="enquiry-title">Prepare a pilot enquiry</h2>
+<p>Your draft stays in this page until you open your email app. Use a generic workflow name and omit confidential information and customer records.</p>
+<form id="enquiry" hidden>
+<label for="service">Service</label>
+<select id="service" name="serviceId"><option value="response-qa-pilot">Independent AI response QA pilot</option>
+<option value="pre-launch-review">Pre-launch review</option>
+<option value="regression-review">Regression review</option>
+<option value="implementation-partnership">Implementation partnership</option></select>
+<label for="workflow">Workflow</label>
+<input id="workflow" name="workflow" required maxlength="120" pattern=".*\S.*" placeholder="Order support chatbot">
+<label for="objective">Evaluation objective</label>
+<textarea id="objective" name="objective" required maxlength="360" rows="3"></textarea>
+<label class="confirm"><input id="data-confirmation" type="checkbox" required> I confirm the draft contains only non-confidential information.</label>
+<button class="button" type="submit">Prepare draft</button>
+</form>
+<div id="draft" hidden>
+<label for="payload">Request JSON</label>
+<textarea id="payload" readonly rows="8" spellcheck="false"></textarea>
+<div class="actions"><a class="button" id="open-mail" href="mailto:Ianlopez5@gmail.com">Open email draft</a><a class="button secondary" id="download" download="evaluation-request.json">Download JSON</a></div>
+</div>
+<p id="draft-status" role="status"></p>
+<p>Email <a class="text-link" href="mailto:Ianlopez5@gmail.com?subject=AI%20Reliability%20Lab%20pilot%20enquiry">Ianlopez5@gmail.com</a> with your service, workflow, objective and a reply contact.</p>
+</section>
+<section class="offer-main" aria-labelledby="discovery-title">
+<h2 id="discovery-title">Discovery files</h2>
+<ul class="resource-list">
+<li><a href="services.json">Service catalogue</a> <span>JSON</span></li>
+<li><a href="llms.txt">AI discovery guide</a> <span>Text</span></li>
+<li><a href="evaluation-request.schema.json">Evaluation request schema</a> <span>JSON Schema</span></li>
+<li><a href="evaluation-result.schema.json">Evaluation result schema</a> <span>JSON Schema</span></li>
+<li><a href="evaluation-request.example.json">Example enquiry</a> <span>JSON</span></li>
+<li><a href="./#example">Synthetic result examples</a> <span>Interactive</span></li>
+</ul>
+<h3>Enquiry workflow for agents</h3>
+<ol><li>Read the catalogue and select a service ID.</li><li>Validate a non-confidential draft against the request schema.</li><li>Hand the draft to your operator to email, or email it only with their authorization. Include a reply contact.</li></ol>
+<p>Enquiries enter human scoping. The Lab agrees pricing, delivery and evidence handling with the customer. A human reviewer has final authority over evaluation findings.</p>
+<p class="sub">Commercial status · Enquiry only</p>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="shell footer-row"><a href="./">Reliability Lab home</a><span>Human-led AI quality assurance · Worldwide</span></div></footer>
+</body>
+</html>

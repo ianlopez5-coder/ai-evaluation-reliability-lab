@@ -1,0 +1,54 @@
+{
+  "version": "1.0",
+  "provider": "AI Evaluation & Reliability Lab",
+  "website": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/",
+  "agentGuide": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html",
+  "areaServed": "Worldwide",
+  "commercialStatus": "enquiry_only",
+  "pricing": "Quote after scope review",
+  "paymentsEnabled": false,
+  "automatedSubmission": false,
+  "finalEvaluationAuthority": "human_reviewer",
+  "enquiry": {
+    "channel": "email",
+    "address": "Ianlopez5@gmail.com",
+    "subject": "AI Reliability Lab pilot enquiry",
+    "format": "Include the evaluation request JSON and a reply contact. Send only non-confidential information.",
+    "requestSchema": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/evaluation-request.schema.json",
+    "example": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/evaluation-request.example.json"
+  },
+  "result": {
+    "schema": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/evaluation-result.schema.json",
+    "delivery": "Private delivery agreed during scoping"
+  },
+  "services": [
+    {
+      "id": "response-qa-pilot",
+      "name": "Independent AI response QA pilot",
+      "description": "Review one customer-support workflow using a proposed sample of 20 synthetic responses.",
+      "url": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#pilot",
+      "availability": "by_enquiry"
+    },
+    {
+      "id": "pre-launch-review",
+      "name": "Pre-launch review",
+      "description": "Review how a customer-facing assistant responds to agreed policy and customer scenarios.",
+      "url": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#pilot",
+      "availability": "by_enquiry"
+    },
+    {
+      "id": "regression-review",
+      "name": "Regression review",
+      "description": "Compare AI responses before and after a prompt, policy or knowledge-base change.",
+      "url": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#pilot",
+      "availability": "by_enquiry"
+    },
+    {
+      "id": "implementation-partnership",
+      "name": "Implementation partnership",
+      "description": "Scope an external review of a customer-facing AI deployment.",
+      "url": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#pilot",
+      "availability": "by_enquiry"
+    }
+  ]
+}

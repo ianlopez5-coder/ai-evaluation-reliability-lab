@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/evaluation-request.schema.json",
+  "title": "Evaluation enquiry",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "serviceId": {
+      "enum": [
+        "response-qa-pilot",
+        "pre-launch-review",
+        "regression-review",
+        "implementation-partnership"
+      ]
+    },
+    "workflow": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "\\S"
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 360,
+      "pattern": "\\S"
+    },
+    "dataClassification": {
+      "const": "non-confidential"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "serviceId",
+    "workflow",
+    "objective",
+    "dataClassification"
+  ],
+  "additionalProperties": false
+}
