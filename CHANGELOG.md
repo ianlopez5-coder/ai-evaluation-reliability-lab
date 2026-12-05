@@ -1,5 +1,11 @@
 # Development changelog
 
+## 2026-12-05 · Pilot enquiry improvements
+
+- Explained the pilot in terms of the policy and handoff decisions customer-support teams need to check.
+- Added direct enquiry links for the pilot, pre-launch reviews, regression reviews and implementation partnerships. Known service links preselect the service in the enquiry form.
+- Clarified the pilot quote request and what a buyer receives.
+
 ## 2026-12-05 · Agent discovery and pilot enquiries
 
 - Added agent discovery, a versioned service catalogue, `llms.txt`, request and result JSON schemas, and a fictional request fixture.

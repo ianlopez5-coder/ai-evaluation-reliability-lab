@@ -13,6 +13,12 @@ function clearDraft() {
   status.textContent = "";
 }
 
+const service = document.getElementById("service");
+const requestedService = new URLSearchParams(window.location.search).get("service");
+if (Array.from(service.options).some(option => option.value === requestedService)) {
+  service.value = requestedService;
+}
+
 form.hidden = false;
 form.addEventListener("input", clearDraft);
 form.addEventListener("submit", event => {
