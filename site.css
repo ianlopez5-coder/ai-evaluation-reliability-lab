@@ -162,3 +162,4 @@ h1{font-size:clamp(2.7rem,11vw,3.72rem)}
 @media(max-width:860px){.hero-orbit{right:0;top:10%;opacity:.35}}
 @media(max-width:520px){.hero-orbit{top:2%;right:-13%;width:75vw;opacity:.42}.practice-jump .button{width:100%}.practice-page #challenge{padding:12px}.practice-page #practice{margin:16px -1px}.practice-heading h3{font-size:1.7rem}.practice-steps{margin:15px 0}.practice-card{padding:15px}.practice-card blockquote{padding:10px 12px}.hero-caption{max-width:100%;letter-spacing:.12em}}
 @media(prefers-reduced-motion:reduce){.hero-orbit i{animation:none}}
+@media(max-width:520px){.hero:before{background-position:0 0,73% top;filter:saturate(1.24) brightness(1.12)}.hero-orbit{top:2%;right:-8%;opacity:.28}.hero-copy{padding-top:185px}}
