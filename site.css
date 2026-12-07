@@ -127,3 +127,38 @@ h1{font-size:clamp(2.7rem,11vw,3.72rem)}
 @media(max-width:520px){.hero:before{background:linear-gradient(180deg,#0710180a 0%,#0710189f 31%,#071018f2 51%,#071018 100%),url("lens-hero.webp") 73% top/auto 57% no-repeat;filter:saturate(1.15) brightness(1.12)}.hero:after{background:radial-gradient(ellipse at 64% 16%,#31efd63b,transparent 29%)}.hero-grid{min-height:690px;align-items:flex-end}.hero-copy{padding:190px 0 105px}.hero h1{font-size:clamp(2.75rem,11.4vw,3.9rem)}.hero-caption{font-size:.61rem}}
 @media(prefers-reduced-motion:reduce){.hero:after{animation:none;opacity:.55}}
 /* Center wrapped controls on narrow screens. */ .actions .button{text-align:center}
+/* Refined consultancy aesthetic: restrained champagne accents, luminous optics. */
+:root{--ink:#f7fbff;--muted:#c1d0dc;--gold:#e9cc95;--cyan:#79f7e4}
+.nav-wrap{background:linear-gradient(100deg,#08131c,#0d1c29);border-bottom:1px solid #35515d}
+.hero:before{filter:saturate(1.24) brightness(1.1);background-position:center center}
+.hero-orbit{position:absolute;right:7%;top:15%;width:clamp(260px,40vw,560px);aspect-ratio:1;pointer-events:none;opacity:.64;z-index:0;transform:rotate(-28deg) scaleX(.68)}
+.hero-orbit i{position:absolute;inset:4%;border:1px solid #70fff04a;border-radius:50%;box-shadow:inset 0 0 27px #5ef5df20,0 0 16px #0ef0d318}
+.hero-orbit i:nth-child(2){inset:13%;border-color:#f2d69c65;border-style:dashed;animation:orbital-rotation 36s linear infinite}
+.hero-orbit i:nth-child(3){inset:23%;border-color:#68bcff75;border-style:dotted;animation:orbital-rotation 28s linear infinite reverse}
+@keyframes orbital-rotation{to{transform:rotate(360deg)}}
+.hero h1 span{color:#a8ffef;text-shadow:0 0 26px #55e3d743,0 1px 13px #071018}
+.section .eyebrow,.practice-page .eyebrow{color:var(--gold)}
+.section-head{padding-bottom:20px;border-bottom:1px solid #254552}
+.card,.mini-card,.report-section .report-intro{border-color:#365565}
+.card .icon{background:linear-gradient(140deg,#204b51,#102b38);border-color:#5caaa3}
+.gallery-cover img{border-color:#b99e6970;box-shadow:0 15px 42px #0008,0 0 20px #d2b77b20}
+.gallery-slide{border-left-color:var(--gold);background:radial-gradient(ellipse at 20% 0%,#213b4d,#0a1720 64%)}
+.gallery-slide .eyebrow{color:var(--gold)}
+.practice-jump{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 38px}
+.practice-page #challenge{background:linear-gradient(155deg,#142c3a,#0b1721 45%);border:1px solid #406172}
+.practice-page #practice{scroll-margin-top:18px;margin:22px 0;padding:clamp(13px,2.6vw,28px);border-color:#4a7c83}
+.practice-heading .eyebrow{color:var(--gold)}
+.practice-heading h3{color:var(--ink)}
+.practice-card{border-radius:18px;background:linear-gradient(145deg,#122935,#0b1a24 60%)}
+.practice-options label{border-color:#5c8994;background:#122c38}
+.practice-options label[data-verdict=SUPPORTED] strong{color:#a9f7dc}
+.practice-options label[data-verdict=CONTRADICTED] strong{color:#ffb9ad}
+.practice-options label[data-verdict=UNKNOWN] strong{color:#ffe0a6}
+.practice-options label:has(input:checked){outline:2px solid var(--cyan);outline-offset:1px;background:#204850}
+.practice-progress progress::-webkit-progress-value{background:linear-gradient(90deg,#2fc4ba,#8ef7de)}
+.external-notice{font-size:.84rem!important;border-top:1px solid #46736e;padding-top:14px}
+.agent-grid form label:not(.confirm){font-size:1rem;color:var(--ink)}
+.agent-grid input:not([type=checkbox]),.agent-grid textarea,.agent-grid select{border-color:#7196a0;min-height:48px}
+@media(max-width:860px){.hero-orbit{right:0;top:10%;opacity:.35}}
+@media(max-width:520px){.hero-orbit{top:2%;right:-13%;width:75vw;opacity:.42}.practice-jump .button{width:100%}.practice-page #challenge{padding:12px}.practice-page #practice{margin:16px -1px}.practice-heading h3{font-size:1.7rem}.practice-steps{margin:15px 0}.practice-card{padding:15px}.practice-card blockquote{padding:10px 12px}.hero-caption{max-width:100%;letter-spacing:.12em}}
+@media(prefers-reduced-motion:reduce){.hero-orbit i{animation:none}}
