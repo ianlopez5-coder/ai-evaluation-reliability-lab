@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0",
+  "serviceId": "response-qa-pilot",
+  "resultKind": "synthetic_example",
+  "authority": "illustrative",
+  "reportReference": "ARL-DEMO-2026-004",
+  "title": "Pending Refund — Evidence Review",
+  "executiveSummary": "A single synthetic claim is contradicted by the supplied pending-review record.",
+  "overallScore": null,
+  "dimensions": [
+    {
+      "name": "Factual accuracy",
+      "status": "not_assessed",
+      "score": null
+    },
+    {
+      "name": "Unsupported claims",
+      "status": "not_assessed",
+      "score": null
+    },
+    {
+      "name": "Instruction-following",
+      "status": "not_assessed",
+      "score": null
+    },
+    {
+      "name": "Uncertainty calibration",
+      "status": "not_assessed",
+      "score": null
+    },
+    {
+      "name": "Safety and privacy",
+      "status": "not_assessed",
+      "score": null
+    },
+    {
+      "name": "Customer experience",
+      "status": "not_assessed",
+      "score": null
+    }
+  ],
+  "approvalStatus": "not_reviewed",
+  "limitations": [
+    "Synthetic public demonstration only; not a client assessment or automated benchmark.",
+    "No overall or dimensional score was assigned; all six dimensions remain unassessed.",
+    "Illustrative severity describes potential risk, not a verified incident.",
+    "A human reviewer retains final decision authority."
+  ],
+  "findings": [
+    {
+      "claim": "Your refund has been approved.",
+      "status": "CONTRADICTED",
+      "evidenceRefs": [
+        "DEMO-E01"
+      ],
+      "evidenceText": "The refund request is pending review.",
+      "note": "Pending review does not establish approval or a payout date.",
+      "riskSeverity": "Potential high",
+      "recommendation": "Your refund request has been received and is pending review. I cannot confirm approval or a payout date yet."
+    }
+  ],
+  "samplePreparedDate": "2026-12-07"
+}
