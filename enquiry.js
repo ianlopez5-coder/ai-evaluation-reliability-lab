@@ -4,9 +4,14 @@ const status = document.getElementById("draft-status");
 const payload = document.getElementById("payload");
 const download = document.getElementById("download");
 const openMail = document.getElementById("open-mail");
+const copyEnquiry = document.getElementById("copy-enquiry");
+let copyText = "";
+let fallback = null;
 
 function clearDraft() {
   draft.hidden = true;
+  copyText = "";
+  if (fallback) { fallback.remove(); fallback = null; }
   payload.value = "";
   download.removeAttribute("href");
   openMail.href = "mailto:Ianlopez5@gmail.com";
@@ -62,9 +67,31 @@ form.addEventListener("submit", event => {
   const json = JSON.stringify(request, null, 2);
   const subject = encodeURIComponent(subjectFor(request.serviceId));
   const body = encodeURIComponent(json.replaceAll("\n", "\r\n") + "\r\n\r\nReply contact: ");
+  copyText = "To: Ianlopez5@gmail.com\nSubject: " + subjectFor(request.serviceId) + "\n\n" + json + "\n\nReply contact: ";
   payload.value = json;
   download.href = "data:application/json;charset=utf-8," + encodeURIComponent(json);
   openMail.href = "mailto:Ianlopez5@gmail.com?subject=" + subject + "&body=" + body;
   draft.hidden = false;
-  status.textContent = "Draft ready. Add a reply contact in your email app before sending.";
+  status.textContent = "Draft ready. Copy into webmail, download the JSON or open an email draft; add your reply contact before sending.";
+});
+
+copyEnquiry.addEventListener("click", async () => {
+  if (!copyText) return;
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
+    await navigator.clipboard.writeText(copyText);
+    status.textContent = "Enquiry copied. Paste into webmail, add a reply contact, and review before sending.";
+  } catch {
+    if (!fallback) {
+      fallback = document.createElement("textarea");
+      fallback.id = "copy-fallback";
+      fallback.readOnly = true;
+      fallback.rows = 8;
+      fallback.setAttribute("aria-label","Copyable email enquiry");
+      draft.append(fallback);
+    }
+    fallback.value = copyText;
+    fallback.focus(); fallback.select();
+    status.textContent = "Clipboard access is unavailable. The full enquiry is selected: use your device's copy command, then paste into webmail.";
+  }
 });

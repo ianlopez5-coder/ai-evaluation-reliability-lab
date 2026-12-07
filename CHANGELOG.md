@@ -1,5 +1,9 @@
 # Development changelog
 
+## 2026-12-07 · Interactive practice and futuristic styling
+
+- Added separate cases-only and answer-key JSON, local verdict practice and exportable practice card, one exact refund report in HTML/PDF/JSON, and copyable enquiry drafts. Restored the dark futuristic visual identity while preserving report downloads and gallery accessibility. Commercial terms unchanged.
+
 ## 2026-12-07 · Premium report portfolio
 
 - Refined the existing public design using the approved consultancy palette. Added static synthetic PDF/JSON samples, accessible report rotation and online inspection, optional backward-compatible result metadata, and a limited complimentary five-reply introductory review per the development directive. Larger paid engagements remain quote on request. No private engine, customer data, automated ordering or payment functionality.
