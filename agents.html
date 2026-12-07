@@ -6,7 +6,7 @@
 <title>Agent discovery and pilot enquiry | AI Evaluation &amp; Reliability Lab</title>
 <meta name="description" content="Discover human-led AI evaluation services, read the evaluation schemas, and prepare a pilot enquiry for the AI Evaluation &amp; Reliability Lab.">
 <link rel="canonical" href="https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html">
-<link rel="stylesheet" href="site.css?v=6">
+<link rel="stylesheet" href="site.css?v=7">
 <link rel="alternate" type="application/json" href="services.json" title="Service catalogue">
 <link rel="alternate" type="application/json" href="challenge-cases.json" title="Practice cases without answers"><link rel="alternate" type="application/json" href="challenge-answer-key.json" title="Separate practice answer key">
 <script src="enquiry.js?v=1.6" defer></script>
@@ -28,7 +28,7 @@
 <section class="offer-main" aria-labelledby="enquiry-title">
 <h2 id="enquiry-title">Request a paid pilot quote</h2>
 <p id="enquiry-scope">Tell us which workflow you want reviewed and what a good response should do. Larger pilots and other personalized human evaluations require agreed paid terms. A typical pilot starts with one workflow and a proposed sample of 20 synthetic responses, with findings linked to evidence and prioritized fixes.</p>
-<p>Your draft stays in this page until you choose to copy, download or open it in an email app. No mailing-list subscription or automatic email. Sending requires your deliberate action. Use a generic workflow name and omit confidential information and customer records.</p>
+<div class="enquiry-instructions"><p><strong>How to request a quote</strong></p><ol><li>Choose your service and describe your workflow.</li><li>Click <strong>Prepare draft</strong> to create your enquiry.</li><li>Open the email draft, or copy the enquiry into your webmail, add your reply contact and choose Send.</li></ol><p>Your request is not sent automatically. Use non-confidential information only; no customer records or private policies.</p></div>
 <form id="enquiry" hidden>
 <label for="service">Service</label>
 <select id="service" name="serviceId"><option value="response-qa-pilot">Independent AI response QA pilot</option>
@@ -43,8 +43,8 @@
 <label class="confirm"><input id="data-confirmation" type="checkbox" required> I confirm the draft contains only non-confidential information.</label>
 <button class="button" type="submit">Prepare draft</button>
 </form>
-<div id="draft" hidden>
-<label for="payload">Request JSON</label>
+<div id="draft" hidden class="enquiry-ready"><h3>Your enquiry is ready — not sent yet.</h3><p>Choose Open email draft if you have a mail app, or Copy enquiry and paste into your webmail. Add your reply contact and send when ready.</p>
+<label for="payload">Prepared request JSON</label>
 <textarea id="payload" readonly rows="8" spellcheck="false"></textarea>
 <div class="actions"><a class="button" id="open-mail" href="mailto:Ianlopez5@gmail.com">Open email draft</a><button class="button secondary" id="copy-enquiry" type="button">Copy enquiry</button><a class="button secondary" id="download" download="evaluation-request.json">Download request JSON</a></div>
 </div>
