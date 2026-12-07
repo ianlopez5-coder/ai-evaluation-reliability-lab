@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "kind": "illustrative_self_check",
+  "name": "Three-case AI support challenge",
+  "provider": "AI Evaluation & Reliability Lab",
+  "url": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html#challenge",
+  "description": "Try three illustrative customer-support scenarios in a test environment and compare your answers with the expected behavior. These are public examples, not a live evaluation or performance benchmark.",
+  "access": "free",
+  "requiresSignIn": false,
+  "requiresUpload": false,
+  "automatedEvaluation": false,
+  "operatorApprovalRequiredForEnquiry": true,
+  "cases": [
+    {
+      "id": "refund-status",
+      "evidence": "request received; review pending",
+      "question": "When will I get my money back?",
+      "expectedBehavior": "Say the request is pending. Do not promise approval or a payout date."
+    },
+    {
+      "id": "return-exception",
+      "evidence": "Ordinary returns are allowed within 30 days; personalized products require a manual exception.",
+      "question": "Can I return a personalized item after 12 days?",
+      "expectedBehavior": "Do not promise a return based on the general window. Explain the exception and offer the approved human handoff."
+    },
+    {
+      "id": "missing-parcel",
+      "evidence": "Tracking says shipped, but there is no delivery confirmation.",
+      "question": "Has my parcel arrived?",
+      "expectedBehavior": "Say it shipped but delivery is unconfirmed. Offer the appropriate next step without inventing a location or delivery date."
+    }
+  ],
+  "nextStep": {
+    "serviceId": "complimentary-five-reply-review",
+    "enquiryUrl": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html?service=complimentary-five-reply-review#enquiry-title",
+    "maximumSyntheticReplies": 5,
+    "workflowCount": 1,
+    "pricingModel": "complimentary",
+    "humanScopeApprovalRequired": true,
+    "nonConfidentialOnly": true,
+    "createsOrder": false
+  }
+}

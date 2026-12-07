@@ -1,5 +1,10 @@
 # Development changelog
 
+## 2026-12-07 · Free challenge and complimentary review discovery
+
+- Preserved Dotty1's three-case challenge and gave it a prominent homepage entry and machine-readable JSON.
+- Added a distinct complimentary five-reply review service ID, scope, enquiry selection, and email subject; maintained the existing paid pilot and human approval boundaries.
+
 ## 2026-12-05 · Client experience: sample deliverables
 
 - Added an illustrative sample report and downloadable CSV scorecard using public demonstration scenarios only.
