@@ -1,5 +1,9 @@
 # Development changelog
 
+## 2026-12-07 · Clarify paid human evaluation
+
+- Distinguished the free public self-check from paid personalized human evaluations. Replaced the complimentary human-review offer with a quote request for a five-reply review. Existing enquiry links redirect to the paid quote option and do not create an order.
+
 ## 2026-12-07 · Free challenge and complimentary review discovery
 
 - Preserved Dotty1's three-case challenge and gave it a prominent homepage entry and machine-readable JSON.

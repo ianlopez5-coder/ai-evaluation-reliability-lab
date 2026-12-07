@@ -14,23 +14,25 @@ function clearDraft() {
 }
 
 const service = document.getElementById("service");
-const requestedService = new URLSearchParams(window.location.search).get("service");
+const legacyService = "complimentary-five-reply-review";
+const requested = new URLSearchParams(window.location.search).get("service");
+const requestedService = requested === legacyService ? "five-reply-human-review" : requested;
 if (Array.from(service.options).some(option => option.value === requestedService)) {
   service.value = requestedService;
 }
 
-const complimentaryService = "complimentary-five-reply-review";
+const humanReviewService = "five-reply-human-review";
 const enquiryTitle = document.getElementById("enquiry-title");
 const enquiryScope = document.getElementById("enquiry-scope");
 const directEmail = document.getElementById("direct-email");
 const paidScope = enquiryScope.textContent;
 function subjectFor(serviceId) {
-  return serviceId === complimentaryService ? "AI Reliability Lab complimentary five-reply review" : "AI Reliability Lab pilot enquiry";
+  return serviceId === humanReviewService ? "AI Reliability Lab five-reply human evaluation quote" : "AI Reliability Lab pilot enquiry";
 }
 function updateServiceCopy() {
-  const free = service.value === complimentaryService;
-  enquiryTitle.textContent = free ? "Request a complimentary five-reply review" : "Request a pilot quote";
-  enquiryScope.textContent = free ? "Describe one workflow and the issue you want checked. The complimentary review covers up to five synthetic replies, subject to human scope review. Do not include the replies, customer records or private policies in this initial enquiry." : paidScope;
+  const humanReview = service.value === humanReviewService;
+  enquiryTitle.textContent = humanReview ? "Request a quote for a paid five-reply human review" : "Request a paid pilot quote";
+  enquiryScope.textContent = humanReview ? "Describe one workflow and the issue you want checked. A human evaluator can review up to five synthetic replies after paid terms are agreed. Requesting a quote is free. Do not include the replies, customer records or private policies in this initial enquiry." : paidScope;
   directEmail.href = "mailto:Ianlopez5@gmail.com?subject=" + encodeURIComponent(subjectFor(service.value));
   clearDraft();
 }

@@ -1,11 +1,11 @@
 {
-  "version": "1.3",
+  "version": "1.4",
   "provider": "AI Evaluation & Reliability Lab",
   "website": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/",
   "agentGuide": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html",
   "areaServed": "Worldwide",
   "commercialStatus": "enquiry_only",
-  "pricing": "Complimentary review of up to five synthetic replies by request; larger and other paid services are quoted after human scope review.",
+  "pricing": "Free self-guided challenge and public examples. All personalized human evaluations are paid, quote on request after scope review.",
   "paymentsEnabled": false,
   "automatedSubmission": false,
   "finalEvaluationAuthority": "human_reviewer",
@@ -19,8 +19,9 @@
     "operatorApprovalRequired": true,
     "createsOrder": false,
     "subjectByService": {
-      "complimentary-five-reply-review": "AI Reliability Lab complimentary five-reply review"
-    }
+      "five-reply-human-review": "AI Reliability Lab five-reply human evaluation quote"
+    },
+    "quoteRequestIsFree": true
   },
   "result": {
     "schema": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/evaluation-result.schema.json",
@@ -42,7 +43,8 @@
         "Scorecard and prioritized recommendations",
         "Optional re-test by agreement"
       ],
-      "pricingModel": "quote_on_request"
+      "pricingModel": "quote_on_request",
+      "paymentRequired": true
     },
     {
       "id": "pre-launch-review",
@@ -56,7 +58,8 @@
         "Scoped evidence-linked findings",
         "Prioritized recommendations"
       ],
-      "pricingModel": "quote_on_request"
+      "pricingModel": "quote_on_request",
+      "paymentRequired": true
     },
     {
       "id": "regression-review",
@@ -70,7 +73,8 @@
         "Scoped comparative findings",
         "Prioritized recommendations"
       ],
-      "pricingModel": "quote_on_request"
+      "pricingModel": "quote_on_request",
+      "paymentRequired": true
     },
     {
       "id": "implementation-partnership",
@@ -84,34 +88,38 @@
         "Scoped independent findings",
         "Prioritized recommendations"
       ],
-      "pricingModel": "quote_on_request"
+      "pricingModel": "quote_on_request",
+      "paymentRequired": true
     },
     {
-      "id": "complimentary-five-reply-review",
-      "name": "Complimentary five-reply review",
-      "description": "Request a human-led second opinion on up to five synthetic support replies from one workflow.",
+      "id": "five-reply-human-review",
+      "name": "Five-reply human evaluation",
+      "description": "Request a quote for paid human-led feedback on up to five synthetic support replies from one workflow.",
       "url": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html#challenge",
       "availability": "by_enquiry",
-      "enquiryUrl": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html?service=complimentary-five-reply-review#enquiry-title",
-      "scope": "One customer-support workflow; up to five synthetic replies; scope confirmed by a human. No meeting required.",
+      "enquiryUrl": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html?service=five-reply-human-review#enquiry-title",
+      "scope": "One customer-support workflow; up to five synthetic replies; paid terms agreed after human scope review. No meeting required.",
       "deliverables": [
         "Scoped human-reviewed feedback on the agreed synthetic replies"
       ],
-      "pricingModel": "complimentary",
+      "pricingModel": "quote_on_request",
       "maximumSyntheticReplies": 5,
       "workflowCount": 1,
-      "enquirySubject": "AI Reliability Lab complimentary five-reply review",
-      "humanScopeApprovalRequired": true
+      "enquirySubject": "AI Reliability Lab five-reply human evaluation quote",
+      "humanScopeApprovalRequired": true,
+      "paymentRequired": true
     }
   ],
   "pricingModel": "quote_on_request",
   "humanScopeApprovalRequired": true,
   "proprietaryEvaluatorAccess": false,
-  "pricingModelScope": "Default for paid services; the service-specific pricingModel takes precedence.",
+  "pricingModelScope": "All human-led services; the self-guided challenge is free and is not a human evaluation.",
   "challenge": {
     "page": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html#challenge",
     "data": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/challenge.json",
     "access": "free",
-    "automatedEvaluation": false
-  }
+    "automatedEvaluation": false,
+    "humanEvaluatorIncluded": false
+  },
+  "humanEvaluationPaymentRequired": true
 }

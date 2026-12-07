@@ -31,13 +31,17 @@
     }
   ],
   "nextStep": {
-    "serviceId": "complimentary-five-reply-review",
-    "enquiryUrl": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html?service=complimentary-five-reply-review#enquiry-title",
+    "serviceId": "five-reply-human-review",
+    "enquiryUrl": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html?service=five-reply-human-review#enquiry-title",
     "maximumSyntheticReplies": 5,
     "workflowCount": 1,
-    "pricingModel": "complimentary",
+    "pricingModel": "quote_on_request",
     "humanScopeApprovalRequired": true,
     "nonConfidentialOnly": true,
-    "createsOrder": false
-  }
+    "createsOrder": false,
+    "paymentRequired": true,
+    "quoteRequestIsFree": true,
+    "description": "Paid personalized human evaluation; quote and scope agreed before work begins."
+  },
+  "humanEvaluatorIncluded": false
 }

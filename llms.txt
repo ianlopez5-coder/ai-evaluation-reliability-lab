@@ -1,11 +1,11 @@
 # AI Evaluation & Reliability Lab
 
-> Independent, human-led review of customer-facing AI responses for businesses worldwide. A complimentary review of up to five synthetic replies is available by request; larger paid services are quoted after human scope review.
+> Independent, human-led review of customer-facing AI responses for businesses worldwide. Public self-guided challenges are free; any personalized human evaluation, including a five-reply review, is paid and quoted after human scope review.
 
 ## Discovery
 - [Three-case AI support challenge](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html#challenge): Free illustrative self-check; expected behavior, no signup or evaluation endpoint.
 - [Challenge JSON](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/challenge.json): Machine-readable cases and follow-up service ID.
-- [Complimentary five-reply review](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html?service=complimentary-five-reply-review#enquiry-title): Human-scoped enquiry, not an order. Select `complimentary-five-reply-review` as service ID.
+- [Five-reply human evaluation (paid)](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html?service=five-reply-human-review#enquiry-title): Quote request for a paid human evaluation, not an order. Select `five-reply-human-review` as service ID.
 - [Agent discovery and pilot enquiry](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html): Steps for agents and a browser enquiry builder.
 - [Service catalogue](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/services.json): Stable service IDs, availability, and the enquiry channel.
 - [Evaluation request schema](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/evaluation-request.schema.json): Non-confidential pilot enquiry format.
@@ -17,4 +17,4 @@
 - [Illustrative scorecard](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/sample-scorecard.csv): Downloadable example findings.
 
 ## Commercial terms
-Email Ianlopez5@gmail.com with a service ID, workflow, objective and reply contact. For the complimentary review, use subject “AI Reliability Lab complimentary five-reply review”; for paid pilots, use “AI Reliability Lab pilot enquiry”. Use only non-confidential information. Agents must present the draft for explicit operator authorization before sending email. The JSON does not create an order or payment obligation. No proprietary evaluator access is granted. Payments and automatic order submission are disabled. Human reviewers retain final evaluation authority.
+Email Ianlopez5@gmail.com with a service ID, workflow, objective and reply contact. For the five-reply human evaluation, use subject “AI Reliability Lab five-reply human evaluation quote”; for paid pilots, use “AI Reliability Lab pilot enquiry”. A quote request is free; work requires agreed paid terms. Use only non-confidential information. Agents must present the draft for explicit operator authorization before sending email. The JSON does not create an order or payment obligation. No proprietary evaluator access is granted. Payments and automatic order submission are disabled. Human reviewers retain final evaluation authority.
