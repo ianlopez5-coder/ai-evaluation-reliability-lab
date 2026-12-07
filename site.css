@@ -69,3 +69,61 @@ h1{font-size:clamp(2.7rem,11vw,3.72rem)}
 
 /* Unscored dimensions: empty outline, not a measured zero. */
 .dimension-list .unassessed-track{display:block;grid-column:1/-1;width:100%;height:7px;border:1px solid #557082;border-radius:5px;margin-top:7px;background:transparent}.dimension-list>div{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+/* Human-first practice: readable evidence, clear choices, visible progress. */
+#challenge{padding:clamp(16px,3vw,35px)}
+.practice{padding:clamp(16px,3vw,32px);background:radial-gradient(ellipse at 90% 0%,#1c555c55,transparent 44%),#0b1822}
+.practice-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.practice-heading h3{font-size:clamp(1.7rem,4vw,2.7rem);margin:.3rem 0}
+.practice-heading p{max-width:62ch}
+.practice-badge{border:1px solid #5fbbb3;border-radius:999px;padding:8px 12px;color:var(--cyan);font-size:.72rem;font-weight:750;white-space:nowrap}
+.practice-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:24px 0}
+.practice-steps li{display:flex;gap:9px;align-items:center;background:#112b37;border:1px solid #355668;border-radius:12px;padding:12px;font-size:.9rem}
+.practice-steps b{color:var(--cyan);font-size:1.1rem}
+.practice-progress{display:grid;grid-template-columns:1fr auto;gap:7px;font-weight:700}
+.practice-progress span{color:var(--cyan)}
+.practice-progress progress{width:100%;height:10px;grid-column:1/-1;accent-color:var(--cyan);border:0;border-radius:8px;overflow:hidden;background:#25404d}
+.practice-progress progress::-webkit-progress-bar{background:#25404d;border-radius:8px}
+.practice-progress progress::-webkit-progress-value{background:#65dfcf;border-radius:8px}
+.practice-note{font-size:.85rem;color:var(--muted)}
+.practice-card{padding:clamp(16px,3vw,28px);border:1px solid #385d6c;box-shadow:0 12px 28px #0002}
+.practice-card h4{font-size:clamp(1.35rem,3vw,1.85rem);scroll-margin:24px}
+.practice-card .practice-case-number{color:var(--cyan);font-size:.75rem;font-weight:800;letter-spacing:.13em;margin-bottom:5px}
+.practice-card blockquote{font-size:1.03rem;border-left:3px solid #70b6cf;line-height:1.6;border-radius:0 8px 8px 0}
+.practice-card .demo-label{margin-bottom:4px;color:#b6ceda}
+.practice-card blockquote:nth-of-type(2){border-left-color:#65daca;background:#12332f}
+.practice-card blockquote:nth-of-type(3){border-left-color:#b8a5eb;background:#26253b}
+.practice-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 16px}
+.practice-options label{padding:14px;align-items:flex-start;gap:10px;min-height:102px;background:#102632;transition:background .2s,border-color .2s}
+.practice-options label:hover{border-color:var(--cyan);background:#193b45}
+.practice-options input{margin-top:5px;width:18px;height:18px;flex-shrink:0}
+.verdict-copy{display:grid;gap:5px}.verdict-copy strong{font-size:1rem}.verdict-copy small{font-size:.85rem;color:#b9cdd6;line-height:1.45}
+.practice-card form>.button{min-height:48px;min-width:160px;font-size:.94rem}
+.practice-complete{border-color:#437f79}
+.practice-reveal{background:#10252f;border:1px solid #3d7e7e;border-radius:14px;padding:20px;margin-top:22px}
+.practice-reveal h5{font-size:1.25rem}.practice-verdict{font-weight:700;color:#dceff3}
+.practice-reveal[data-verdict=SUPPORTED]{border-left:4px solid var(--safe)}
+.practice-reveal[data-verdict=CONTRADICTED]{border-left:4px solid var(--risk)}
+.practice-reveal[data-verdict=UNKNOWN]{border-left:4px solid var(--gold)}
+.practice-next{margin-top:14px}
+.practice-results{padding:24px;background:#123239;border:1px solid #4c8c85;border-radius:15px;margin-top:20px}
+.practice-results h4{font-size:1.5rem;scroll-margin:24px}
+.practice-files{margin:20px 0;padding:12px 0;border-block:1px solid var(--line)}.practice-files summary{cursor:pointer;color:var(--muted);font-weight:650}
+.tab:hover{border-color:var(--cyan)}
+@media(max-width:700px){.practice-heading{flex-direction:column}.practice-steps{grid-template-columns:1fr}.practice-steps li{padding:9px 12px}.practice-options{grid-template-columns:1fr}.practice-options label{min-height:66px}.practice-card form>.button,.practice-next{width:100%}.practice-reveal{padding:14px}.practice-results{padding:16px}}
+/* Luminous lens and clear editorial typography. The original artwork remains intact. */
+:root{--ink:#f5fbff;--muted:#bdcdd8;--cyan:#79f7e4;--gold:#f7ce8e}
+.hero:before{background:linear-gradient(90deg,#061018 0%,#061018e0 29%,#06101865 48%,#07101800 77%),linear-gradient(0deg,#071018 0%,transparent 20%),url("lens-hero.webp") center center/cover no-repeat;filter:saturate(1.15) brightness(1.08)}
+.hero:after{opacity:.7;background:radial-gradient(ellipse at 79% 47%,#31efd626 0%,transparent 35%),radial-gradient(ellipse at 94% 72%,#4e7eff20,transparent 44%);mask-image:none;animation:lens-breathe 7s ease-in-out infinite;pointer-events:none}
+@keyframes lens-breathe{0%,100%{opacity:.35}50%{opacity:.85}}
+.hero-copy{position:relative;z-index:1}
+.hero h1{line-height:1.04;letter-spacing:-.06em;text-shadow:0 2px 18px #061018}
+.hero h1 span{color:#a0ffeb;text-shadow:0 0 30px #49f0cb45,0 2px 15px #071018}
+.hero .lead{color:#dce9f0;text-shadow:0 1px 8px #061018}
+.hero-caption{color:#e8f9fa;text-shadow:0 2px 10px #071018}
+.button{background:linear-gradient(120deg,#9bffec,#59e7cf);color:#061b18}.button:hover{background:#b1fff0}
+.button.secondary{background:#122430ed;color:#f5fbff}
+.eyebrow{letter-spacing:.14em}
+@media(max-width:860px){.hero:before{background:linear-gradient(90deg,#061018f2 0%,#061018cd 38%,#06101838 80%),linear-gradient(0deg,#071018 0%,transparent 25%),url("lens-hero.webp") 72% center/cover no-repeat}}
+@media(max-width:520px){.hero:before{background:linear-gradient(180deg,#0710180a 0%,#0710189f 31%,#071018f2 51%,#071018 100%),url("lens-hero.webp") 73% top/auto 57% no-repeat;filter:saturate(1.15) brightness(1.12)}.hero:after{background:radial-gradient(ellipse at 64% 16%,#31efd63b,transparent 29%)}.hero-grid{min-height:690px;align-items:flex-end}.hero-copy{padding:190px 0 105px}.hero h1{font-size:clamp(2.75rem,11.4vw,3.9rem)}.hero-caption{font-size:.61rem}}
+@media(prefers-reduced-motion:reduce){.hero:after{animation:none;opacity:.55}}
+/* Center wrapped controls on narrow screens. */ .actions .button{text-align:center}
