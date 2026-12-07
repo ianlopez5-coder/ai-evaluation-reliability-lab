@@ -20,10 +20,10 @@ We help businesses worldwide assess the quality, reliability and potential risks
 - [Agent discovery](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html)
 - [Service catalogue](services.json) · [LLM guide](llms.txt) · [Enquiry schema](evaluation-request.schema.json) · [Illustrative example](evaluation-request.example.json)
 
-Public self-guided challenges and illustrative sample reports are free. Any personalized evaluation involving a human reviewer, including the five-reply review, is paid and quoted on request after scope review. Prepare only non-confidential enquiries, and obtain explicit operator approval before sending email. No automated ordering, payments or evaluator access.
+Public self-guided challenges and illustrative sample reports are free. A complimentary introductory human-led review covers up to five synthetic replies from one workflow, subject to scope confirmation. Larger and other personalized evaluations are paid and quoted on request after scope review. Prepare only non-confidential enquiries, and obtain explicit operator approval before sending email. No automated ordering, payments or evaluator access.
 
-- [Three-case challenge](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html#challenge) · [Machine-readable challenge](challenge.json) · [Paid human review quotation](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html?service=five-reply-human-review#enquiry-title)
-- [Illustrative sample report](sample-report.html) · [Downloadable sample scorecard](sample-scorecard.csv)
+- [Three-case challenge](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html#challenge) · [Machine-readable challenge](challenge.json) · [Complimentary five-reply review](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html?service=five-reply-human-review#enquiry-title)
+- [Illustrative sample report](sample-report.html) · [Download executive PDF](reports/executive-support.pdf) · [Structured JSON sample](reports/executive-support.json) · [Legacy CSV](sample-scorecard.csv)
 
 ### Our approach
 

@@ -1,5 +1,9 @@
 # Development changelog
 
+## 2026-12-07 · Premium report portfolio
+
+- Refined the existing public design using the approved consultancy palette. Added static synthetic PDF/JSON samples, accessible report rotation and online inspection, optional backward-compatible result metadata, and a limited complimentary five-reply introductory review per the development directive. Larger paid engagements remain quote on request. No private engine, customer data, automated ordering or payment functionality.
+
 ## 2026-12-07 · Clarify paid human evaluation
 
 - Distinguished the free public self-check from paid personalized human evaluations. Replaced the complimentary human-review offer with a quote request for a five-reply review. Existing enquiry links redirect to the paid quote option and do not create an order.

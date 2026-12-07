@@ -63,6 +63,21 @@
             "minLength": 1,
             "maxLength": 3000,
             "pattern": "\\S"
+          },
+          "evidenceText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3000
+          },
+          "riskSeverity": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3000
           }
         },
         "required": [
@@ -70,6 +85,85 @@
           "status",
           "evidenceRefs",
           "note"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "reportReference": {
+      "type": "string",
+      "pattern": "^ARL-[A-Z0-9-]+$",
+      "maxLength": 80
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "executiveSummary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000
+    },
+    "overallScore": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "approvalStatus": {
+      "enum": [
+        "not_reviewed",
+        "pending_human_review",
+        "approved",
+        "rejected"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "maxItems": 30
+    },
+    "dimensions": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "enum": [
+              "Factual accuracy",
+              "Unsupported claims",
+              "Instruction-following",
+              "Uncertainty calibration",
+              "Safety and privacy",
+              "Customer experience"
+            ]
+          },
+          "status": {
+            "enum": [
+              "not_assessed",
+              "assessed"
+            ]
+          },
+          "score": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "name",
+          "status",
+          "score"
         ],
         "additionalProperties": false
       }
@@ -103,6 +197,37 @@
         "properties": {
           "authority": {
             "const": "illustrative"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "resultKind": {
+            "const": "synthetic_example"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "approvalStatus": {
+            "const": "not_reviewed"
+          },
+          "overallScore": {
+            "type": "null"
+          },
+          "dimensions": {
+            "items": {
+              "properties": {
+                "status": {
+                  "const": "not_assessed"
+                },
+                "score": {
+                  "type": "null"
+                }
+              }
+            }
           }
         }
       }

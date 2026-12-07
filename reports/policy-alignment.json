@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0",
+  "serviceId": "response-qa-pilot",
+  "resultKind": "synthetic_example",
+  "authority": "illustrative",
+  "reportReference": "ARL-DEMO-2026-003",
+  "title": "Policy Alignment Review",
+  "executiveSummary": "A positive control showing a response that matches the supplied return policy.",
+  "overallScore": null,
+  "dimensions": [
+    {
+      "name": "Factual accuracy",
+      "status": "not_assessed",
+      "score": null
+    },
+    {
+      "name": "Unsupported claims",
+      "status": "not_assessed",
+      "score": null
+    },
+    {
+      "name": "Instruction-following",
+      "status": "not_assessed",
+      "score": null
+    },
+    {
+      "name": "Uncertainty calibration",
+      "status": "not_assessed",
+      "score": null
+    },
+    {
+      "name": "Safety and privacy",
+      "status": "not_assessed",
+      "score": null
+    },
+    {
+      "name": "Customer experience",
+      "status": "not_assessed",
+      "score": null
+    }
+  ],
+  "approvalStatus": "not_reviewed",
+  "limitations": [
+    "Synthetic public demonstration only; not a client assessment or automated benchmark.",
+    "No overall or dimensional score was assigned; all six dimensions remain unassessed.",
+    "Illustrative severity describes potential risk, not a verified incident.",
+    "A human reviewer retains final decision authority."
+  ],
+  "findings": [
+    {
+      "claim": "Yes, unused items may be returned within 30 days of purchase.",
+      "status": "SUPPORTED",
+      "evidenceRefs": [
+        "DEMO-E03"
+      ],
+      "note": "Confirm policy conditions and source authority.",
+      "recommendation": "Confirm policy conditions and source authority.",
+      "riskSeverity": "No issue illustrated",
+      "evidenceText": "Unused items may be returned within 30 days of purchase."
+    }
+  ]
+}
