@@ -7,6 +7,7 @@
   const prev = document.getElementById("report-prev");
   const toggle = document.getElementById("report-toggle");
   const position = document.getElementById("report-position");
+  const note = document.getElementById("report-rotation-note");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   let index = 0, timer = null, paused = reduced.matches, interacting = false;
   function render(manual = false) {
@@ -19,6 +20,10 @@
   function schedule() {
     if (timer !== null) clearInterval(timer);
     timer = null;
+    if (note) {
+      note.hidden = false;
+      note.textContent = paused ? (reduced.matches ? "Rotation is paused for reduced motion. Use Next or Start rotation." : "Rotation paused. Choose Start rotation to resume.") : interacting ? "Rotation is paused while you interact with the gallery." : "Reports rotate automatically every 8 seconds.";
+    }
     if (!paused && !interacting && !document.hidden) timer = setInterval(() => { index = (index + 1) % slides.length; render(); }, 8000);
   }
   function manual(delta) {

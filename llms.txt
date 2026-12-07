@@ -4,7 +4,10 @@
 
 ## Discovery
 - [Three-case AI support challenge](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html#challenge): Free illustrative self-check; expected behavior, no signup or evaluation endpoint.
-- [Challenge JSON](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/challenge.json): Machine-readable cases and follow-up service ID.
+- [Cases-only JSON](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/challenge-cases.json): Choose a verdict before inspecting the separate key. Practice only, not a live evaluation or benchmark.
+- [Answer key](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/challenge-answer-key.json): Expected practice verdicts and evidence.
+- [Refund case report](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/reports/refund-status.html): Exact claim, evidence and safer rewrite; matching PDF and JSON.
+- [Legacy combined challenge JSON](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/challenge.json): Machine-readable cases and follow-up service ID.
 - [Complimentary five-reply introductory review](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html?service=five-reply-human-review#enquiry-title): Complimentary scoped introductory review request, not an order. Select `five-reply-human-review` as service ID.
 - [Agent discovery and pilot enquiry](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html): Steps for agents and a browser enquiry builder.
 - [Service catalogue](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/services.json): Stable service IDs, availability, and the enquiry channel.

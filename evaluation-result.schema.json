@@ -167,6 +167,10 @@
         ],
         "additionalProperties": false
       }
+    },
+    "samplePreparedDate": {
+      "type": "string",
+      "format": "date"
     }
   },
   "required": [

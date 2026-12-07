@@ -1,5 +1,5 @@
 {
-  "version": "1.5",
+  "version": "1.6",
   "provider": "AI Evaluation & Reliability Lab",
   "website": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/",
   "agentGuide": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html",
@@ -47,7 +47,13 @@
         "json": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/reports/policy-alignment.json",
         "synthetic": true
       }
-    ]
+    ],
+    "refundCaseReport": {
+      "html": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/reports/refund-status.html",
+      "pdf": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/reports/refund-status.pdf",
+      "json": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/reports/refund-status.json",
+      "synthetic": true
+    }
   },
   "services": [
     {
@@ -143,7 +149,11 @@
     "data": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/challenge.json",
     "access": "free",
     "automatedEvaluation": false,
-    "humanEvaluatorIncluded": false
+    "humanEvaluatorIncluded": false,
+    "casesOnly": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/challenge-cases.json",
+    "answerKey": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/challenge-answer-key.json",
+    "legacyCombined": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/challenge.json",
+    "practiceOnly": true
   },
   "humanEvaluationPaymentRequired": false,
   "paidServicesRequirePayment": true

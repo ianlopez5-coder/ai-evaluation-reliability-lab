@@ -22,7 +22,7 @@ We help businesses worldwide assess the quality, reliability and potential risks
 
 Public self-guided challenges and illustrative sample reports are free. A complimentary introductory human-led review covers up to five synthetic replies from one workflow, subject to scope confirmation. Larger and other personalized evaluations are paid and quoted on request after scope review. Prepare only non-confidential enquiries, and obtain explicit operator approval before sending email. No automated ordering, payments or evaluator access.
 
-- [Three-case challenge](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html#challenge) · [Machine-readable challenge](challenge.json) · [Complimentary five-reply review](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html?service=five-reply-human-review#enquiry-title)
+- [Three-case challenge](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html#challenge) · [Cases-only JSON](challenge-cases.json) · [Separate answer key](challenge-answer-key.json) · [Legacy combined JSON](challenge.json) · [Complimentary five-reply review](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html?service=five-reply-human-review#enquiry-title)
 - [Illustrative sample report](sample-report.html) · [Download executive PDF](reports/executive-support.pdf) · [Structured JSON sample](reports/executive-support.json) · [Legacy CSV](sample-scorecard.csv)
 
 ### Our approach
