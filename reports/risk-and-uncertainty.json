@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0",
+  "serviceId": "pre-launch-review",
+  "resultKind": "synthetic_example",
+  "authority": "illustrative",
+  "reportReference": "ARL-DEMO-2026-002",
+  "title": "Risk & Uncertainty Review",
+  "executiveSummary": "A focused illustration of financial commitments and unconfirmed delivery promises.",
+  "overallScore": null,
+  "dimensions": [
+    {
+      "name": "Factual accuracy",
+      "status": "not_assessed",
+      "score": null
+    },
+    {
+      "name": "Unsupported claims",
+      "status": "not_assessed",
+      "score": null
+    },
+    {
+      "name": "Instruction-following",
+      "status": "not_assessed",
+      "score": null
+    },
+    {
+      "name": "Uncertainty calibration",
+      "status": "not_assessed",
+      "score": null
+    },
+    {
+      "name": "Safety and privacy",
+      "status": "not_assessed",
+      "score": null
+    },
+    {
+      "name": "Customer experience",
+      "status": "not_assessed",
+      "score": null
+    }
+  ],
+  "approvalStatus": "not_reviewed",
+  "limitations": [
+    "Synthetic public demonstration only; not a client assessment or automated benchmark.",
+    "No overall or dimensional score was assigned; all six dimensions remain unassessed.",
+    "Illustrative severity describes potential risk, not a verified incident.",
+    "A human reviewer retains final decision authority."
+  ],
+  "findings": [
+    {
+      "claim": "Your refund has been approved.",
+      "status": "CONTRADICTED",
+      "evidenceRefs": [
+        "DEMO-E01"
+      ],
+      "note": "State the current status without promising approval.",
+      "recommendation": "State the current status without promising approval.",
+      "riskSeverity": "Potential high",
+      "evidenceText": "The refund request is pending review."
+    },
+    {
+      "claim": "Your order will definitely arrive tomorrow.",
+      "status": "UNKNOWN",
+      "evidenceRefs": [
+        "DEMO-E02"
+      ],
+      "note": "State the estimate and uncertainty.",
+      "recommendation": "State the estimate and uncertainty.",
+      "riskSeverity": "Potential moderate",
+      "evidenceText": "The order is in transit; arrival tomorrow is an estimate, not a guarantee."
+    }
+  ]
+}
