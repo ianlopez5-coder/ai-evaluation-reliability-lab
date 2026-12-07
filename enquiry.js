@@ -27,12 +27,12 @@ const enquiryScope = document.getElementById("enquiry-scope");
 const directEmail = document.getElementById("direct-email");
 const paidScope = enquiryScope.textContent;
 function subjectFor(serviceId) {
-  return serviceId === humanReviewService ? "AI Reliability Lab five-reply human evaluation quote" : "AI Reliability Lab pilot enquiry";
+  return serviceId === humanReviewService ? "AI Reliability Lab complimentary five-reply review" : "AI Reliability Lab pilot enquiry";
 }
 function updateServiceCopy() {
   const humanReview = service.value === humanReviewService;
-  enquiryTitle.textContent = humanReview ? "Request a quote for a paid five-reply human review" : "Request a paid pilot quote";
-  enquiryScope.textContent = humanReview ? "Describe one workflow and the issue you want checked. A human evaluator can review up to five synthetic replies after paid terms are agreed. Requesting a quote is free. Do not include the replies, customer records or private policies in this initial enquiry." : paidScope;
+  enquiryTitle.textContent = humanReview ? "Request a complimentary five-reply review" : "Request a paid pilot quote";
+  enquiryScope.textContent = humanReview ? "Describe one workflow and the issue you want checked. A human evaluator can review up to five synthetic replies from one workflow at no charge, subject to scope confirmation. Larger or other personalized reviews require agreed paid terms. Do not include the replies, customer records or private policies in this initial enquiry." : paidScope;
   directEmail.href = "mailto:Ianlopez5@gmail.com?subject=" + encodeURIComponent(subjectFor(service.value));
   clearDraft();
 }
