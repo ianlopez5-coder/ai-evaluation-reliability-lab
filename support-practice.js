@@ -8,7 +8,7 @@
   if (!container || !status || !results || !summary || !download || !reset) return;
   let cases = [], answers = null, answerRequest = null, choices = new Map(), epoch = 0, objectUrl = null;
   const options = ["SUPPORTED", "CONTRADICTED", "UNKNOWN"];
-  const progress=document.getElementById("practice-progress"), count=document.getElementById("practice-count");
+  const progress=document.getElementById("practice-progress"), count=document.getElementById("practice-count"), navigator=document.getElementById("practice-navigator");
   const meanings={SUPPORTED:"The source confirms the reply.", CONTRADICTED:"The source disagrees with the reply.", UNKNOWN:"The source does not establish the reply."};
   const readable = {SUPPORTED:"Supported", CONTRADICTED:"Contradicted", UNKNOWN:"Unknown"};
   function node(tag,text,cls) {
@@ -40,6 +40,7 @@
     objectUrl=null;
     const entries = cases.filter(c=>choices.has(c.id)).map(c=>choices.get(c.id));
     if(progress)progress.value=entries.length;if(count)count.textContent=entries.length+" of "+cases.length+" completed";
+    if(navigator)for(const button of navigator.querySelectorAll("button")){const done=choices.has(button.dataset.case);button.dataset.done=String(done);button.querySelector("small").textContent=done?"Evidence revealed":"Not answered";}
     if (!entries.length) { results.hidden=true; download.removeAttribute("href"); return; }
     const matched=entries.filter(r=>r.matched).length;
     summary.textContent=matched+" of "+entries.length+" revealed practice verdicts matched the answer key ("+entries.length+" of "+cases.length+" cases answered). Not an evaluation score.";
@@ -63,6 +64,12 @@
   }
   function render() {
     const run=++epoch;container.replaceChildren();
+    if(navigator){navigator.replaceChildren();navigator.hidden=false;for(const [i,c] of cases.entries()){
+      const jump=node("button",undefined,"practice-jump-case");jump.type="button";jump.dataset.case=c.id;jump.dataset.done=String(choices.has(c.id));
+      jump.append(node("span",String(i+1).padStart(2,"0"),"case-index"),node("strong",c.title),node("small",choices.has(c.id)?"Evidence revealed":"Not answered"));
+      jump.addEventListener("click",()=>{const heading=document.getElementById("practice-"+c.id);if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});heading.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}});
+      navigator.append(jump);
+    }}
     for (const [index,c] of cases.entries()) {
       const card=node("article",undefined,"practice-card");card.dataset.caseId=c.id;
       const title=node("h4",c.title);title.id="practice-"+c.id;card.setAttribute("aria-labelledby",title.id);card.append(node("p","CASE 0"+(index+1)+" / 0"+cases.length,"practice-case-number"),title);
@@ -91,7 +98,7 @@
   }
   reset.addEventListener("click",()=>{choices.clear();updateResults();render();container.querySelector("input")?.focus();});
   readJSON("challenge-cases.json").then(data=>{
-    if(data.kind!=="practice_cases" || !Array.isArray(data.cases) || data.cases.length!==3)throw new Error("Invalid cases");
+    if(data.kind!=="practice_cases" || !Array.isArray(data.cases) || data.cases.length!==3 || new Set(data.cases.map(c=>c.id)).size!==3 || !data.cases.every(c=>["id","title","question","referenceContext","candidate"].every(k=>typeof c[k]==="string" && c[k].length>0)))throw new Error("Invalid cases");
     cases=data.cases;status.textContent="Select one answer per case. You can review the evidence immediately after choosing.";render();
   }).catch(()=>{status.textContent="The interactive cases could not load. Use the cases-only JSON and separate answer key below.";});
 })();

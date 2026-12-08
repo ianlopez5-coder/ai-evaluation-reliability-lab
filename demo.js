@@ -1,5 +1,5 @@
 const copyPilotEmail = document.getElementById("copy-pilot-email");
-if (navigator.clipboard && navigator.clipboard.writeText) {
+if (copyPilotEmail && navigator.clipboard && navigator.clipboard.writeText) {
   copyPilotEmail.style.display = "inline-flex";
   copyPilotEmail.hidden = false;
   copyPilotEmail.addEventListener("click", async () => {
@@ -30,7 +30,7 @@ function updateDemoDownload(button) {
   downloadResult.hidden = false;
 }
 const tabs=[...document.querySelectorAll("[role=tab]")];
-function selectCase(button){const data=cases[button.dataset.case];tabs.forEach(t=>{const active=t===button;t.setAttribute("aria-selected",String(active));t.tabIndex=active?0:-1;});const panel=document.getElementById("example-panel");panel.setAttribute("aria-labelledby",button.id);for(const key of ["question","evidence","response","status","note"])document.getElementById("demo-"+key).textContent=data[key];document.getElementById("demo-result").dataset.status=data.status;updateDemoDownload(button);}
+function selectCase(button){const data=cases[button.dataset.case];tabs.forEach(t=>{const active=t===button;t.setAttribute("aria-selected",String(active));t.tabIndex=active?0:-1;});const panel=document.getElementById("example-panel");panel.setAttribute("aria-labelledby",button.id);for(const key of ["question","evidence","response","status","note"])document.getElementById("demo-"+key).textContent=data[key];document.getElementById("demo-result").dataset.status=data.status;const indicator=document.getElementById("demo-case-title");if(indicator)indicator.textContent=String(tabs.indexOf(button)+1).padStart(2,"0")+" / "+String(tabs.length).padStart(2,"0")+" · "+button.textContent;updateDemoDownload(button);}
 tabs.forEach((tab,i)=>{tab.addEventListener("click",()=>selectCase(tab));tab.addEventListener("keydown",e=>{let j;if(e.key==="ArrowRight"||e.key==="ArrowDown")j=(i+1)%tabs.length;else if(e.key==="ArrowLeft"||e.key==="ArrowUp")j=(i+tabs.length-1)%tabs.length;else if(e.key==="Home")j=0;else if(e.key==="End")j=tabs.length-1;else return;e.preventDefault();tabs[j].focus();selectCase(tabs[j]);});});
 
 updateDemoDownload(tabs[0]);

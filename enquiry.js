@@ -7,6 +7,7 @@ const openMail = document.getElementById("open-mail");
 const copyEnquiry = document.getElementById("copy-enquiry");
 let copyText = "";
 let fallback = null;
+const allowedServices = new Set(["response-qa-pilot","pre-launch-review","regression-review","implementation-partnership","five-reply-human-review"]);
 
 function clearDraft() {
   draft.hidden = true;
@@ -16,6 +17,7 @@ function clearDraft() {
   download.removeAttribute("href");
   openMail.href = "mailto:Ianlopez5@gmail.com";
   status.textContent = "";
+  for (const id of ["preview-service","preview-workflow","preview-objective"]) { const item=document.getElementById(id); if(item)item.textContent=""; }
 }
 
 const service = document.getElementById("service");
@@ -44,7 +46,9 @@ function updateServiceCopy() {
 updateServiceCopy();
 service.addEventListener("change", updateServiceCopy);
 form.hidden = false;
-form.addEventListener("input", clearDraft);
+function updateCounts(){for(const [id,max] of [["workflow",120],["objective",360]]){const field=document.getElementById(id),counter=document.getElementById(id+"-count");if(field&&counter)counter.textContent=field.value.length+" / "+max;}}
+updateCounts();
+form.addEventListener("input",()=>{clearDraft();updateCounts();});
 form.addEventListener("submit", event => {
   event.preventDefault();
   clearDraft();
@@ -52,8 +56,8 @@ form.addEventListener("submit", event => {
   const workflow = fields.get("workflow").trim();
   const objective = fields.get("objective").trim();
 
-  if (!workflow || !objective) {
-    status.textContent = "Enter a workflow and an evaluation objective.";
+  if (!workflow || !objective || workflow.length>120 || objective.length>360 || !allowedServices.has(fields.get("serviceId")) || !document.getElementById("data-confirmation").checked) {
+    status.textContent = "Choose an available service, enter a workflow and objective within the limits, and confirm non-confidential data.";
     return;
   }
 
@@ -69,6 +73,9 @@ form.addEventListener("submit", event => {
   const body = encodeURIComponent(json.replaceAll("\n", "\r\n") + "\r\n\r\nReply contact: ");
   copyText = "To: Ianlopez5@gmail.com\nSubject: " + subjectFor(request.serviceId) + "\n\n" + json + "\n\nReply contact: ";
   payload.value = json;
+  document.getElementById("preview-service").textContent=service.selectedOptions[0].textContent;
+  document.getElementById("preview-workflow").textContent=workflow;
+  document.getElementById("preview-objective").textContent=objective;
   download.href = "data:application/json;charset=utf-8," + encodeURIComponent(json);
   openMail.href = "mailto:Ianlopez5@gmail.com?subject=" + subject + "&body=" + body;
   draft.hidden = false;
