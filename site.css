@@ -222,3 +222,16 @@ h1{font-size:clamp(2.7rem,11vw,3.72rem)}
 .gallery-cover:hover .report-art{border-color:#ffe0a0}
 @media(max-width:700px){.report-intro:has(.report-art),.gallery-slide:has(.report-art){grid-template-columns:1fr}.report-art{max-width:300px;margin:0 auto}.report-art figcaption strong{font-size:1.6rem}}
 @media(max-width:400px){.report-art figcaption{padding:12px 14px 16px}.report-art figcaption strong{font-size:1.4rem}}
+/* A unified report family and clear portfolio navigation. */
+.report-art.executive-support{border-color:#68cce87a;box-shadow:0 14px 36px #0008,0 0 22px #41b9ef19}
+.report-art.executive-support figcaption span{color:#a4edff}
+.portfolio-jump{margin:32px 0 16px;padding:20px;border:1px solid #365a6b;border-radius:16px;background:radial-gradient(ellipse at right top,#1e53624d,transparent 65%),#10202f}
+.portfolio-jump>.eyebrow{color:var(--gold);margin-bottom:12px}
+.portfolio-jump-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.portfolio-jump-grid a{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;align-items:center;padding:15px;background:#122b3a;border:1px solid #426a7b;border-radius:12px;transition:border-color .2s,background .2s}
+.portfolio-number{color:var(--cyan);font-weight:800;font-size:1.3rem;grid-row:span 2}
+.portfolio-jump-grid strong{font-size:1rem;line-height:1.3;color:var(--ink)}
+.portfolio-jump-grid small{font-size:.82rem;line-height:1.4;color:var(--muted)}
+.portfolio-jump-grid a:hover{border-color:var(--cyan);background:#1a3c48}
+.report-section{scroll-margin-top:24px}
+@media(max-width:760px){.portfolio-jump-grid{grid-template-columns:1fr}.portfolio-jump{padding:15px}}
