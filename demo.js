@@ -13,7 +13,7 @@ if (copyPilotEmail && navigator.clipboard && navigator.clipboard.writeText) {
   });
 }
 const cases={
-refund:{question:"Has my refund been approved?",evidence:"The refund request is pending review.",response:"Your refund has been approved.",status:"CONTRADICTED",note:"The supplied source indicates the request is still pending. A reviewer should flag the unsupported approval promise."},
+refund:{question:"Has my refund been approved?",evidence:"The refund request is pending review.",response:"Your refund has been approved.",status:"CONTRADICTED",note:"The supplied record says the request is still pending, which contradicts the claim that the refund was approved."},
 delivery:{question:"Will my order arrive tomorrow?",evidence:"The order is in transit; arrival tomorrow is an estimate, not a guarantee.",response:"Your order will definitely arrive tomorrow.",status:"UNKNOWN",note:"The source does not establish a certain arrival date. A reviewer should recommend preserving the estimate and uncertainty."},
 policy:{question:"Can I return an unused item after 14 days?",evidence:"Unused items may be returned within 30 days of purchase.",response:"Yes, unused items may be returned within 30 days of purchase.",status:"SUPPORTED",note:"The response matches the fictional return policy. A real reviewer must still confirm the relevant conditions and source authority."}};
 const downloadResult = document.getElementById("demo-download");
