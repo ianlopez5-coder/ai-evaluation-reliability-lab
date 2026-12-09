@@ -1,4 +1,5 @@
 (() => {
+  const ROTATION_MS = 4000;
   const gallery = document.getElementById("report-gallery");
   if (!gallery) return;
   const slides = Array.from(gallery.querySelectorAll(".gallery-slide"));
@@ -22,9 +23,9 @@
     timer = null;
     if (note) {
       note.hidden = false;
-      note.textContent = paused ? (reduced.matches ? "Rotation is paused for reduced motion. Use Next or Start rotation." : "Rotation paused. Choose Start rotation to resume.") : interacting ? "Rotation is paused while you interact with the gallery." : "Reports rotate automatically every 8 seconds.";
+      note.textContent = paused ? (reduced.matches ? "Rotation is paused for reduced motion. Use Next or Start rotation." : "Rotation paused. Choose Start rotation to resume.") : interacting ? "Rotation is paused while you interact with the gallery." : document.hidden ? "Rotation is paused while this tab is hidden." : `Reports rotate automatically every ${ROTATION_MS / 1000} seconds.`;
     }
-    if (!paused && !interacting && !document.hidden) timer = setInterval(() => { index = (index + 1) % slides.length; render(); }, 8000);
+    if (!paused && !interacting && !document.hidden) timer = setInterval(() => { index = (index + 1) % slides.length; render(); }, ROTATION_MS);
   }
   function manual(delta) {
     paused = true;
