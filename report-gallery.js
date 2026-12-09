@@ -10,7 +10,7 @@
   const position = document.getElementById("report-position");
   const note = document.getElementById("report-rotation-note");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let index = 0, timer = null, paused = reduced.matches, interacting = false;
+  let index = 0, timer = null, paused = reduced.matches, interacting = false, hoveredByMouse = false;
   function render(manual = false) {
     slides.forEach((s, i) => { s.hidden = i !== index; });
     position.setAttribute("aria-live", manual ? "polite" : "off");
@@ -27,8 +27,14 @@
     }
     if (!paused && !interacting && !document.hidden) timer = setInterval(() => { index = (index + 1) % slides.length; render(); }, ROTATION_MS);
   }
+  function updateInteraction() {
+    const interactingNow = hoveredByMouse || !!gallery.querySelector(":focus-visible");
+    if (interactingNow !== interacting) {
+      interacting = interactingNow;
+      schedule();
+    }
+  }
   function manual(delta) {
-    paused = true;
     index = (index + delta + slides.length) % slides.length;
     render(true); schedule();
   }
@@ -37,10 +43,18 @@
   next.addEventListener("click", () => manual(1));
   prev.addEventListener("click", () => manual(-1));
   toggle.addEventListener("click", () => { paused = !paused; render(true); schedule(); });
-  gallery.addEventListener("focusin", () => { interacting = true; schedule(); });
-  gallery.addEventListener("focusout", () => { setTimeout(() => { interacting = gallery.contains(document.activeElement) || gallery.matches(":hover"); schedule(); }, 0); });
-  gallery.addEventListener("mouseenter", () => { interacting = true; schedule(); });
-  gallery.addEventListener("mouseleave", () => { interacting = gallery.contains(document.activeElement); schedule(); });
+  gallery.addEventListener("focusin", updateInteraction);
+  gallery.addEventListener("focusout", () => setTimeout(updateInteraction, 0));
+  gallery.addEventListener("pointerenter", e => {
+    if (e.pointerType !== "mouse") return;
+    hoveredByMouse = true;
+    updateInteraction();
+  });
+  gallery.addEventListener("pointerleave", e => {
+    if (e.pointerType !== "mouse") return;
+    hoveredByMouse = false;
+    updateInteraction();
+  });
   document.addEventListener("visibilitychange", schedule);
   reduced.addEventListener("change", e => { if (e.matches) { paused = true; render(); schedule(); } });
 })();
