@@ -8,6 +8,7 @@
 - [Answer key](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/challenge-answer-key.json): Expected practice verdicts and evidence.
 - [Refund case report](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/reports/refund-status.html): Exact claim, evidence and safer rewrite; matching PDF and JSON.
 - [Legacy combined challenge JSON](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/challenge.json): Machine-readable cases and follow-up service ID.
+- [AI customer support testing checklist](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/ai-customer-support-testing-checklist.html): Static, no-signup testing instructions for refund, return and handoff replies.
 - [Complimentary five-reply introductory review](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html?service=five-reply-human-review#enquiry-title): Complimentary scoped introductory review request, not an order. Select `five-reply-human-review` as service ID.
 - [Agent discovery and pilot enquiry](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html): Steps for agents and a browser enquiry builder.
 - [Service catalogue](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/services.json): Stable service IDs, availability, and the enquiry channel.
