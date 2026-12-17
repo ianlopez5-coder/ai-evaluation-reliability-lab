@@ -11,7 +11,7 @@
   "finalEvaluationAuthority": "human_reviewer",
   "enquiry": {
     "channel": "email",
-    "address": "Ianlopez5@gmail.com",
+    "address": "evaluationreliabilitylabs@gmail.com",
     "subject": "AI Reliability Lab pilot enquiry",
     "format": "Prepare the non-confidential request JSON; provide a reply contact in the email, not in the JSON. Send only after explicit operator authorization.",
     "requestSchema": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/evaluation-request.schema.json",

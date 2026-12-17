@@ -15,7 +15,7 @@ function clearDraft() {
   if (fallback) { fallback.remove(); fallback = null; }
   payload.value = "";
   download.removeAttribute("href");
-  openMail.href = "mailto:Ianlopez5@gmail.com";
+  openMail.href = "mailto:evaluationreliabilitylabs@gmail.com";
   status.textContent = "";
   for (const id of ["preview-service","preview-workflow","preview-objective"]) { const item=document.getElementById(id); if(item)item.textContent=""; }
 }
@@ -40,7 +40,7 @@ function updateServiceCopy() {
   const humanReview = service.value === humanReviewService;
   enquiryTitle.textContent = humanReview ? "Request a complimentary five-reply review" : "Request a paid pilot quote";
   enquiryScope.textContent = humanReview ? "Describe one workflow and the issue you want checked. A human evaluator can review up to five synthetic replies from one workflow at no charge, subject to scope confirmation. Larger or other personalized reviews require agreed paid terms. Do not include the replies, customer records or private policies in this initial enquiry." : paidScope;
-  directEmail.href = "mailto:Ianlopez5@gmail.com?subject=" + encodeURIComponent(subjectFor(service.value));
+  directEmail.href = "mailto:evaluationreliabilitylabs@gmail.com?subject=" + encodeURIComponent(subjectFor(service.value));
   clearDraft();
 }
 updateServiceCopy();
@@ -71,13 +71,13 @@ form.addEventListener("submit", event => {
   const json = JSON.stringify(request, null, 2);
   const subject = encodeURIComponent(subjectFor(request.serviceId));
   const body = encodeURIComponent(json.replaceAll("\n", "\r\n") + "\r\n\r\nReply contact: ");
-  copyText = "To: Ianlopez5@gmail.com\nSubject: " + subjectFor(request.serviceId) + "\n\n" + json + "\n\nReply contact: ";
+  copyText = "To: evaluationreliabilitylabs@gmail.com\nSubject: " + subjectFor(request.serviceId) + "\n\n" + json + "\n\nReply contact: ";
   payload.value = json;
   document.getElementById("preview-service").textContent=service.selectedOptions[0].textContent;
   document.getElementById("preview-workflow").textContent=workflow;
   document.getElementById("preview-objective").textContent=objective;
   download.href = "data:application/json;charset=utf-8," + encodeURIComponent(json);
-  openMail.href = "mailto:Ianlopez5@gmail.com?subject=" + subject + "&body=" + body;
+  openMail.href = "mailto:evaluationreliabilitylabs@gmail.com?subject=" + subject + "&body=" + body;
   draft.hidden = false;
   status.textContent = "Draft ready. Copy into webmail, download the JSON or open an email draft; add your reply contact before sending.";
 });
