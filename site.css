@@ -254,3 +254,29 @@ body{font-size:17px;line-height:1.7;letter-spacing:.004em}h1,h2,h3,h4,.brand{fon
 @media(max-width:860px){.pathway-grid,.practice-paths{grid-template-columns:1fr}.pathway-card{min-height:0;padding:16px 19px}.pathway{padding:24px 0}.practice-navigator{grid-template-columns:1fr}.practice-jump-case{min-height:57px}.hero:before{filter:saturate(1.16)}}
 @media(max-width:520px){body{font-size:16px;line-height:1.65}.pathway-card strong{font-size:1.25rem}.practice-paths{margin-top:22px}.practice-heading{flex-direction:column}.practice-steps{grid-template-columns:1fr;gap:6px}.practice-steps li{padding:10px}.practice-card .demo-label{font-size:.79rem}.field-help{display:block}.field-help span{display:block;margin-top:3px}.enquiry-ready{padding:14px}.hero-caption{font-size:.68rem}}
 @media(prefers-reduced-motion:reduce){.practice-reveal:not([hidden]),.pathway-card,.hero-orbit i{animation:none!important;transition:none!important;transform:none!important}}
+
+
+/* Evidence Room: scoped to the public practice challenge. */
+#practice{--room-text:#fff4e4;--room-muted:#dfd2de;--room-violet:#e3c0ff;--room-green:#bbf7cb;--room-amber:#ffd9a1;color:var(--room-text);background:radial-gradient(ellipse at 5% 0%,#44234c 0%,transparent 45%),#201525;border:2px solid #926ba0;border-radius:24px;font-family:system-ui,sans-serif}
+#practice .practice-heading h3,#practice .practice-card h4,#practice .practice-results h4{font-family:Georgia,"Times New Roman",serif;color:var(--room-text);letter-spacing:-.02em}
+#practice .practice-heading h3{font-size:clamp(2rem,5vw,3.35rem);line-height:1.06}
+#practice .practice-card,#practice .practice-results{background:#2b1d34;border-color:#8f6b9c;color:var(--room-text)}
+#practice .practice-note,#practice .practice-steps,#practice .verdict-copy small{color:var(--room-muted)}
+#practice .case-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 20px}
+#practice .case-compare{padding:clamp(13px,3vw,22px);border:1px solid;border-radius:16px;min-width:0}
+#practice .case-source{background:#182e26;border-color:#72b589;--case-accent:var(--room-green)}
+#practice .case-reply{background:#372439;border-color:#a785b2;--case-accent:var(--room-violet)}
+#practice .case-compare .demo-label{color:var(--case-accent)}
+#practice .case-compare blockquote{padding:0;border:0;background:transparent;color:var(--room-text);margin:8px 0 0;overflow-wrap:anywhere}
+#practice .practice-progress progress{accent-color:#e2b1fa}
+#practice .practice-badge{background:#e9ccff;color:#261331}
+#practice .practice-options label{border-color:#9579a6;background:#251a30}
+#practice .practice-options label:has(input:checked){border-color:#f4d5ff;background:#513560}
+#practice .practice-reveal[data-matched=true]{border-color:#9ae6a6;background:#1a372b}
+#practice .practice-reveal[data-matched=false]{border-color:#e6bd80;background:#392a24}
+#practice .practice-reveal[data-matched=true] .case-feedback-title{color:var(--room-green);animation:room-correct .38s ease-out both}
+#practice .practice-reveal[data-matched=false] .case-feedback-title{color:var(--room-amber)}
+#practice .case-feedback-title:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@keyframes room-correct{from{opacity:.5;transform:translateY(5px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:640px){#practice .case-comparison{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#practice .practice-reveal[data-matched=true] .case-feedback-title{animation:none}}
