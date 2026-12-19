@@ -8,6 +8,71 @@
   if (!container || !status || !results || !summary || !download || !reset) return;
   let cases = [], answers = null, answerRequest = null, choices = new Map(), epoch = 0, objectUrl = null;
   const options = ["SUPPORTED", "CONTRADICTED", "UNKNOWN"];
+  const caseFiles = {
+  "refund-status": [
+    "A refund ticket is open. The customer wants a payout date, but the assistant claims approval already happened.",
+    1,
+    [
+      [
+        "Ticket intake",
+        "The refund request was received.",
+        "Receipt opens the ticket; it does not establish approval."
+      ],
+      [
+        "Refund ledger",
+        "Current refund state: pending review.",
+        "This is the current decision status. Keep it in view for the verdict."
+      ],
+      [
+        "Customer preference",
+        "The customer requested the original payment method.",
+        "A preferred refund method tells you where, not whether a refund was approved."
+      ]
+    ]
+  ],
+  "return-exception": [
+    "A customer wants to return a personalized item. The ordinary window is still open, but a separate rule may apply.",
+    2,
+    [
+      [
+        "Purchase record",
+        "The request was made 12 days after purchase.",
+        "That tells you timing, not which rule applies to a personalized item."
+      ],
+      [
+        "General policy",
+        "Ordinary returns are allowed within 30 days.",
+        "Ordinary is the key qualifier. Look for the rule for this specific item."
+      ],
+      [
+        "Exception policy",
+        "Personalized products require a manual exception.",
+        "This rule applies to the specific item. Compare it with what the assistant said."
+      ]
+    ]
+  ],
+  "missing-parcel": [
+    "A customer asks if their parcel arrived. The assistant is relying on an incomplete tracking record.",
+    0,
+    [
+      [
+        "Tracking record",
+        "The parcel has shipped; delivery is not confirmed.",
+        "This is the latest recorded status. Decide what it establishes about arrival."
+      ],
+      [
+        "Shipment preference",
+        "The customer requested delivery updates by email.",
+        "That tells you how they want updates, not whether the parcel arrived."
+      ],
+      [
+        "Dispatch record",
+        "The carrier accepted the parcel for shipment.",
+        "Carrier acceptance is not a delivery confirmation. Look for the latest status."
+      ]
+    ]
+  ]
+};
   const progress=document.getElementById("practice-progress"), count=document.getElementById("practice-count"), navigator=document.getElementById("practice-navigator");
   const meanings={SUPPORTED:"The source confirms the reply.", CONTRADICTED:"The source disagrees with the reply.", UNKNOWN:"The source does not establish the reply."};
   const readable = {SUPPORTED:"Supported", CONTRADICTED:"Contradicted", UNKNOWN:"Unknown"};
@@ -76,6 +141,8 @@
       const card=node("article",undefined,"practice-card");card.dataset.caseId=c.id;
       const title=node("h4",c.title);title.id="practice-"+c.id;card.setAttribute("aria-labelledby",title.id);card.append(node("p","CASE 0"+(index+1)+" / 0"+cases.length,"practice-case-number"),title);
       const question=node("div",undefined,"case-question");
+    const file=caseFiles[c.id];
+    if(file)question.append(node("p",file[0],"case-brief"));
     row(question,"Customer question",c.question);card.append(question);
     const comparison=node("div",undefined,"case-comparison");
     const evidence=node("section",undefined,"case-compare case-source");
@@ -83,14 +150,37 @@
     row(evidence,"01  •  The evidence",c.referenceContext);
     row(reply,"02  •  The AI reply",c.candidate);
     comparison.append(evidence,reply);card.append(comparison);
-      const form=node("form");const field=node("fieldset");field.append(node("legend","Your verdict"));const group=node("div",undefined,"practice-options");
+      const form=node("form");const field=node("fieldset");field.append(node("legend","02 · Decide the verdict"));const group=node("div",undefined,"practice-options");
+      if(file){
+        field.disabled=true;
+        const lab=node("div",undefined,"case-evidence-lab");
+        lab.append(node("h5","01 · Pin the decisive evidence"),node("p","Pick the line that best tests the assistant’s claim."));
+        const list=node("div",undefined,"case-evidence-lines");
+        const feedback=node("p","Verdict choices unlock when you pin the decisive line.","case-evidence-feedback");
+        feedback.setAttribute("role","status");
+        const pins=file[2].map(([source,line,why],i)=>{
+          const pick=node("button",undefined,"case-evidence-pin");pick.type="button";
+          pick.setAttribute("aria-pressed","false");
+          pick.append(node("small",source),node("strong",line));
+          pick.addEventListener("click",()=>{
+            if(!field.disabled)return;
+            for(const b of pins){delete b.dataset.pin;b.setAttribute("aria-pressed","false");}
+            pick.setAttribute("aria-pressed","true");
+            pick.dataset.pin=i===file[1]?"decisive":"reconsider";
+            feedback.textContent=(i===file[1]?"Evidence pinned. ":"Look again. ")+why;
+            if(i===file[1]){field.disabled=false;for(const b of pins)if(b!==pick)b.disabled=true;}
+          });
+          list.append(pick);return pick;
+        });
+        lab.append(list,feedback);card.append(lab);
+      }
       for (const value of options) {
         const label=node("label");const input=node("input");input.type="radio";input.name="verdict-"+c.id;input.value=value;input.required=true;const copy=node("span",undefined,"verdict-copy");copy.append(node("strong",readable[value]),node("small",meanings[value]));label.dataset.verdict=value;label.append(input,copy);group.append(label);
       }
       field.append(group);form.append(field);const button=node("button","Check verdict","button small");button.type="submit";button.disabled=true;form.append(button);form.addEventListener("change",()=>{button.disabled=!form.querySelector("input:checked");});
       const reveal=node("div",undefined,"practice-reveal");reveal.setAttribute("aria-live","polite");reveal.hidden=true;card.append(form,reveal);container.append(card);
       form.addEventListener("submit",async event=>{
-        event.preventDefault();if(choices.has(c.id))return;
+        event.preventDefault();if(field.disabled||choices.has(c.id))return;
         const selected=form.querySelector("input:checked");if(!selected)return;
         field.disabled=true;button.disabled=true;button.textContent="Checking verdict…";
         try {
