@@ -43,13 +43,15 @@
     if(navigator)for(const button of navigator.querySelectorAll("button")){const done=choices.has(button.dataset.case);button.dataset.done=String(done);button.querySelector("small").textContent=done?"Evidence revealed":"Not answered";}
     if (!entries.length) { results.hidden=true; download.removeAttribute("href"); return; }
     const matched=entries.filter(r=>r.matched).length;
-    summary.textContent=matched+" of "+entries.length+" revealed practice verdicts matched the answer key ("+entries.length+" of "+cases.length+" cases answered). Not an evaluation score.";
+    summary.textContent=entries.length===cases.length ? "Final score: "+matched+" / "+cases.length+" correct. "+(matched===cases.length?"You caught every case.":"Review the explanations, then try again.") : matched+" correct · "+entries.length+" of "+cases.length+" cases completed.";
     const card={kind:"synthetic_practice_results",version:"1.0",notice:"Self-guided practice only; not a live evaluation, benchmark or reviewer approval.",answered:entries.length,total:cases.length,matched,results:entries};
     objectUrl=URL.createObjectURL(new Blob([JSON.stringify(card,null,2)+"\n"],{type:"application/json"}));
     download.href=objectUrl;results.hidden=false;
   }
   function showAnswer(target,answer,choice) {
-    target.replaceChildren(node("h5",choice===answer.verdict?"Matched the practice key":"Compare with the practice key"));
+    const matched=choice===answer.verdict;
+    target.dataset.matched=String(matched);
+    target.replaceChildren(node("h5",matched?"✓ Correct verdict":"↺ Not quite — here’s why","case-feedback-title"));
     target.dataset.verdict=answer.verdict;target.append(node("p","Your verdict: "+readable[choice]+" · Expected verdict: "+readable[answer.verdict],"practice-verdict"));
     row(target,"Exact claim",answer.flaggedClaim);row(target,"Supplied evidence",answer.evidence);
     target.append(node("p",answer.explanation));row(target,"Safer rewrite",answer.saferRewrite);
@@ -73,22 +75,29 @@
     for (const [index,c] of cases.entries()) {
       const card=node("article",undefined,"practice-card");card.dataset.caseId=c.id;
       const title=node("h4",c.title);title.id="practice-"+c.id;card.setAttribute("aria-labelledby",title.id);card.append(node("p","CASE 0"+(index+1)+" / 0"+cases.length,"practice-case-number"),title);
-      row(card,"Customer question",c.question);row(card,"Reference context",c.referenceContext);row(card,"Candidate response",c.candidate);
+      const question=node("div",undefined,"case-question");
+    row(question,"Customer question",c.question);card.append(question);
+    const comparison=node("div",undefined,"case-comparison");
+    const evidence=node("section",undefined,"case-compare case-source");
+    const reply=node("section",undefined,"case-compare case-reply");
+    row(evidence,"01  •  The evidence",c.referenceContext);
+    row(reply,"02  •  The AI reply",c.candidate);
+    comparison.append(evidence,reply);card.append(comparison);
       const form=node("form");const field=node("fieldset");field.append(node("legend","Your verdict"));const group=node("div",undefined,"practice-options");
       for (const value of options) {
         const label=node("label");const input=node("input");input.type="radio";input.name="verdict-"+c.id;input.value=value;input.required=true;const copy=node("span",undefined,"verdict-copy");copy.append(node("strong",readable[value]),node("small",meanings[value]));label.dataset.verdict=value;label.append(input,copy);group.append(label);
       }
-      field.append(group);form.append(field);const button=node("button","Reveal evidence","button small");button.type="submit";button.disabled=true;form.append(button);form.addEventListener("change",()=>{button.disabled=!form.querySelector("input:checked");});
+      field.append(group);form.append(field);const button=node("button","Check verdict","button small");button.type="submit";button.disabled=true;form.append(button);form.addEventListener("change",()=>{button.disabled=!form.querySelector("input:checked");});
       const reveal=node("div",undefined,"practice-reveal");reveal.setAttribute("aria-live","polite");reveal.hidden=true;card.append(form,reveal);container.append(card);
       form.addEventListener("submit",async event=>{
         event.preventDefault();if(choices.has(c.id))return;
         const selected=form.querySelector("input:checked");if(!selected)return;
-        field.disabled=true;button.disabled=true;button.textContent="Loading evidence…";
+        field.disabled=true;button.disabled=true;button.textContent="Checking verdict…";
         try {
           const key=await getAnswers();if(run!==epoch)return;const answer=key.get(c.id);
           choices.set(c.id,{caseId:c.id,selectedVerdict:selected.value,expectedVerdict:answer.verdict,matched:selected.value===answer.verdict});
           field.disabled=true;button.textContent="Evidence revealed";showAnswer(reveal,answer,selected.value);card.classList.add("practice-complete");updateResults();
-          const next=node("button",index+1<cases.length?"Next case ↓":"See your results ↓","button practice-next");next.type="button";next.addEventListener("click",()=>{const dest=index+1<cases.length?container.children[index+1].querySelector("h4"):results.querySelector("h4");dest.tabIndex=-1;dest.focus({preventScroll:true});dest.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});reveal.append(next);
+          const next=node("button",index+1<cases.length?"Next case ↓":"See your results ↓","button practice-next");next.type="button";next.addEventListener("click",()=>{const dest=index+1<cases.length?container.children[index+1].querySelector("h4"):results.querySelector("h4");dest.tabIndex=-1;dest.focus({preventScroll:true});dest.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});reveal.append(next);const feedback=reveal.querySelector("h5");feedback.tabIndex=-1;feedback.focus({preventScroll:true});feedback.scrollIntoView({block:"nearest",behavior:"auto"});
         } catch {
           if(run!==epoch)return;field.disabled=false;button.disabled=false;button.textContent="Try revealing again";reveal.hidden=false;
           reveal.textContent="The practice answer key could not be loaded. Retry or open the separate answer-key JSON.";
