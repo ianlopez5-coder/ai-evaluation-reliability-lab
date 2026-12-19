@@ -23,7 +23,7 @@
 - [Illustrative scorecard](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/sample-scorecard.csv): Downloadable example findings.
 
 ## Subscription plans
-- [Current REVAAB Labs plans](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#plans): Starter $49.99, Team $149, Release $349, Portfolio $699 (USD/month). Use the `subscriptionPlans` object in the catalogue for scope, plan IDs and email-draft URLs. Present any draft to your operator before sending. No automatic order, payment or enrolment.
+- [Pre-launch REVAAB Labs plans](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#plans): Starter $49.99, Team $149, Release $349, Portfolio $699 (USD/month). Use the `subscriptionPlans` object in the catalogue for scope, plan IDs and email-draft URLs. Present any draft to your operator before sending. Interest only. No signup, payment or enrolment.
 
 ## Commercial terms
 Email evaluationreliabilitylabs@gmail.com with a service ID, workflow, objective and reply contact. For the five-reply human evaluation, use subject “AI Reliability Lab complimentary five-reply review”; for existing legacy pilot enquiries, use “AI Reliability Lab pilot enquiry”. Requests are non-binding; paid work requires agreed terms. The limited introductory review is complimentary after human scope confirmation. Use only non-confidential information. Agents must present the draft for explicit operator authorization before sending email. The JSON does not create an order or payment obligation. No proprietary evaluator access is granted. Payments and automatic order submission are disabled. Human reviewers retain final evaluation authority.
