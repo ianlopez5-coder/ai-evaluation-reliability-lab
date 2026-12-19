@@ -278,7 +278,7 @@ body{font-size:17px;line-height:1.7;letter-spacing:.004em}h1,h2,h3,h4,.brand{fon
 #practice .practice-reveal[data-matched=false] .case-feedback-title{color:var(--room-amber)}
 #practice .case-feedback-title:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 @keyframes room-correct{from{opacity:.5;transform:translateY(5px) scale(.98)}to{opacity:1;transform:none}}
-@media(max-width:640px){#practice .case-comparison{grid-template-columns:minmax(0,1fr)}}
+
 @media(prefers-reduced-motion:reduce){#practice .practice-reveal[data-matched=true] .case-feedback-title{animation:none}}
 
 
@@ -300,3 +300,17 @@ body{font-size:17px;line-height:1.7;letter-spacing:.004em}h1,h2,h3,h4,.brand{fon
 #practice .practice-reveal[data-matched=true] .case-feedback-title::after{content:"";width:1.55rem;height:1.55rem;background:radial-gradient(circle at 25% 25%,#fff0a6 0 8%,transparent 9%),radial-gradient(circle at 75% 34%,#e6c6ff 0 10%,transparent 11%),radial-gradient(circle at 46% 75%,#adf6bb 0 9%,transparent 10%);animation:room-sparks .56s ease-out both}
 @keyframes room-sparks{from{transform:scale(.45);opacity:0}70%{transform:scale(1.18);opacity:1}to{transform:scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){#practice .practice-reveal[data-matched=true] .case-feedback-title::after{animation:none}}
+
+/* Keep the public challenge one tap away and compare both panels on phones. */
+.nav-links a.challenge-nav-link{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+@media(max-width:860px){
+  .nav-links a.challenge-nav-link{display:inline-flex;border:1px solid #b583d9;color:#f4dcff;padding:.35rem .6rem;border-radius:10px}
+}
+@media(max-width:640px){
+  #practice .case-comparison{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #practice .case-compare{padding:7px;min-width:0}
+  #practice .case-compare .demo-label{font-size:.69rem;letter-spacing:.025em;line-height:1.28;overflow-wrap:anywhere}
+  #practice .case-compare blockquote{font-size:.875rem;line-height:1.45;min-width:0;overflow-wrap:anywhere}
+  .practice-page #practice{padding:10px}
+  #practice .practice-card{padding:9px;min-width:0}
+}
