@@ -314,3 +314,12 @@ body{font-size:17px;line-height:1.7;letter-spacing:.004em}h1,h2,h3,h4,.brand{fon
   .practice-page #practice{padding:10px}
   #practice .practice-card{padding:9px;min-width:0}
 }
+
+/* REVAAB: an engraved champagne-gold wordmark above the existing Lab name. */
+.brand-lockup{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.revaab-seal{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;width:max-content;max-width:100%;white-space:nowrap;color:#f7e5ba;background:radial-gradient(ellipse at 50% 0%,#36404a 0%,#151f2c 62%,#111824 100%);border:1px solid #c5a46d;border-radius:50%;padding:5px 13px 5px 15px;box-shadow:0 0 13px #c5a46d2d,inset 0 0 9px #c5a46d26;font:700 clamp(.84rem,1.42vw,1rem)/1 Georgia,"Times New Roman",serif;letter-spacing:.19em}
+.revaab-seal::before{position:absolute;inset:2px;pointer-events:none;content:"";border:1px solid #e4c48982;border-radius:inherit}
+.brand .brand-lockup small{margin-top:1px;line-height:1.2}
+.offline-brand-lockup{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:8px}
+.offline-brand-lockup .offline-kicker{margin:0}
+@media(max-width:430px){.brand .brand-mark{width:32px;height:32px;flex:0 0 32px}.brand{gap:8px}.revaab-seal{padding:4px 11px 4px 13px}}
