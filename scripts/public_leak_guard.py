@@ -18,6 +18,17 @@ PUBLIC_PREFIX = "/ai-evaluation-reliability-lab/"
 PUBLIC_REPO = PUBLIC_PREFIX.rstrip("/")
 PUBLIC_GITHUB = "/ianlopez5-coder/ai-evaluation-reliability-lab"
 PRACTICE_DATA = {"challenge-cases.json", "challenge-answer-key.json"}
+# These document citations and XML namespaces are not network destinations.
+DOCUMENT_REFS = {
+    "COMMERCE-ARCHITECTURE.md": {
+        "https://x402.org",
+        "https://www.coinbase.com/en-gb/developer-platform/discover/launches/agentic-market",
+        "https://modelcontextprotocol.io/specification/latest/server/tools",
+        "https://a2a-protocol.org/latest/specification",
+    },
+    "favicon.svg": {"http://www.w3.org/2000/svg"},
+    "sitemap.xml": {"http://www.sitemaps.org/schemas/sitemap/0.9"},
+}
 TEXT_SUFFIXES = {".html", ".htm", ".svg", ".css", ".js", ".mjs", ".json", ".xml", ".txt", ".csv", ".md", ".yml", ".yaml"}
 EMAIL = re.compile(r"(?<![\w.+-])[\w.+-]+@[\w.-]+\.[a-z]{2,}\b", re.I)
 URL = re.compile(r'(?i)(?:https?:)?//[a-z0-9\[\]][^\s"<>)\x27\\]+')
@@ -69,7 +80,7 @@ class Markup(HTMLParser):
                 self.flag(line, "external resource or form destination")
             if key in {"action", "formaction", "ping"}:
                 self.flag(line, "automatic submission or link reporting")
-            if key in {"srcdoc", "integrity"} and key == "srcdoc":
+            if key == "srcdoc":
                 self.flag(line, "embedded HTML bypasses normal scan")
         if tag == "meta" and attrs.get("http-equiv", "").lower() == "refresh":
             self.flag(line, "automatic redirect")
@@ -89,7 +100,7 @@ def check(path, body):
     for hit in URL.finditer(body):
         raw = hit.group()
         try:
-            allowed = raw == "http://www.sitemaps.org/schemas/sitemap/0.9" or allowed_ref(raw)
+            allowed = raw.rstrip("/.,;") in DOCUMENT_REFS.get(path, set()) or allowed_ref(raw)
         except ValueError:
             allowed = False
         if not allowed:
@@ -117,6 +128,10 @@ def self_test():
     cases = [
         ("contact", "index.html", f'<a href="mailto:{CONTACT}">Contact</a>', False),
         ("public schema", "sitemap.xml", '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', False),
+        ("SVG namespace", "favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg">', False),
+        ("namespace is not a script permit", "favicon.svg", '<image src="http://www.w3.org/2000/svg">', True),
+        ("specific doc citation", "COMMERCE-ARCHITECTURE.md", "https://x402.org/", False),
+        ("doc citation elsewhere", "index.html", "https://x402.org/", True),
         ("public reading", "index.html", '<a href="https://helpcenter.gorgias.com/en-US/public-guide">Guide</a>', False),
         ("identifier", "index.html", '<meta name="google-site-verification" content="publicVerificationToken">', False),
         ("unexpected email", "services.json", '{"address":"person%40example.invalid"}', True),
