@@ -330,3 +330,12 @@ body{font-size:17px;line-height:1.7;letter-spacing:.004em}h1,h2,h3,h4,.brand{fon
 #practice .case-evidence-feedback{min-height:1.5em;margin:.65rem 0 0}
 #practice fieldset:disabled{opacity:.67}
 @media(max-width:460px){#practice .case-evidence-pin{grid-template-columns:1fr}}
+
+/* Finish each investigation with a compact, evidence-linked client reply. */
+#practice .case-closed{display:grid;gap:.55rem;margin:.8rem 0 .95rem;padding:.8rem;border:1px solid #a185aa;border-radius:13px;background:#251b2e}
+#practice .case-closed-label{justify-self:start;margin:0;border:1px solid #cba4da;border-radius:999px;padding:.16rem .52rem;color:#f3d9fd;text-transform:uppercase;letter-spacing:.1em;font:700 .71rem/1.4 system-ui,sans-serif}
+#practice .case-closed .demo-label{margin:.1rem 0 .26rem;color:var(--room-violet);letter-spacing:.055em;font-size:.76rem}
+#practice .case-closed-proof,#practice .case-closed-reply{min-width:0}
+#practice .case-closed blockquote{border:0;border-left:2px solid #b28dc1;margin:0;padding:.4rem .6rem;background:#312339;color:var(--room-text);font-size:.91rem;line-height:1.45;overflow-wrap:anywhere}
+#practice .case-closed-explanation{margin:.38rem 0 0;color:var(--room-muted);font-size:.85rem;line-height:1.45}
+#practice .case-closed-reply blockquote{border-left-color:#96d8aa;background:#202f2a}
