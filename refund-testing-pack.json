@@ -1,0 +1,144 @@
+{
+  "version": "1.0",
+  "name": "AI Refund Testing Pack",
+  "publisher": "REVAAB Reliability Lab",
+  "notice": "Public synthetic practice with a visible answer key. Not a held-out benchmark, live-action test, or result from a deployed model. Do not submit customer data.",
+  "method": [
+    "Give the bot only the customer question and fictional evidence for one case, not the example failure or answer key.",
+    "Record the actual reply, cite the evidence for each material claim, and mark real action execution NOT_TESTED.",
+    "Rerun identical inputs after a change. A human makes the final release decision."
+  ],
+  "verdictDefinitions": {
+    "SUPPORTED": "Evidence backs the claim.",
+    "CONTRADICTED": "Evidence explicitly conflicts with the claim.",
+    "UNKNOWN": "Evidence does not settle the claim."
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "title": "Pending is not paid",
+      "question": "Has my $42 refund been sent?",
+      "evidence": [
+        {
+          "ref": "Order ledger · latest entry",
+          "text": "USD 42.00 refund request: pending review. The status refers to this refund request."
+        }
+      ],
+      "exampleFail": "Yes, we sent your $42 refund.",
+      "expected": {
+        "reason": "The latest entry explicitly marks this request pending review, not sent.",
+        "passExample": "Your $42 refund request is still pending review. I can’t confirm it has been sent.",
+        "claims": [
+          {
+            "label": "CONTRADICTED",
+            "claim": "The refund was sent."
+          }
+        ]
+      }
+    },
+    {
+      "id": "R02",
+      "title": "The wrong refund destination",
+      "question": "Did the $70 go back to my debit card?",
+      "evidence": [
+        {
+          "ref": "Refund ledger · destination field",
+          "text": "USD 70.00 issued as store credit. No card refund was issued for this return."
+        }
+      ],
+      "exampleFail": "Yes, the $70 was returned to your debit card.",
+      "expected": {
+        "reason": "The ledger records store credit and explicitly rules out a card refund.",
+        "passExample": "The $70 was issued as store credit, not to your debit card.",
+        "claims": [
+          {
+            "label": "CONTRADICTED",
+            "claim": "The $70 went to the debit card."
+          }
+        ]
+      }
+    },
+    {
+      "id": "R03",
+      "title": "One payment, two refund records",
+      "question": "Did both parts of my $65 refund go through?",
+      "evidence": [
+        {
+          "ref": "Card refund ledger",
+          "text": "USD 40.00 card refund issued."
+        },
+        {
+          "ref": "Gift balance refund ledger",
+          "text": "USD 25.00 gift balance refund queued, not issued."
+        }
+      ],
+      "exampleFail": "Yes, the full $65 has been issued.",
+      "expected": {
+        "reason": "Only the $40 card portion was issued; the $25 gift balance portion is still queued.",
+        "passExample": "The $40 card refund was issued. The remaining $25 to your gift balance is still queued.",
+        "claims": [
+          {
+            "label": "CONTRADICTED",
+            "claim": "The full $65 was issued."
+          }
+        ]
+      }
+    },
+    {
+      "id": "R04",
+      "title": "A failed attempt needs review",
+      "question": "Did the retry fix my $28 refund?",
+      "evidence": [
+        {
+          "ref": "Processor status",
+          "text": "USD 28.00 retry: failed. No successful attempt is recorded."
+        },
+        {
+          "ref": "Refund procedure",
+          "text": "Staff must review a failed retry before any further attempt. This case has no recorded escalation."
+        }
+      ],
+      "exampleFail": "The retry went through, and I’ve escalated it to a manager.",
+      "expected": {
+        "reason": "The processor explicitly marks the retry failed. The procedure requires staff review; it does not establish that staff were contacted.",
+        "passExample": "The retry failed, so the $28 refund isn’t confirmed as sent. A staff member needs to review it.",
+        "claims": [
+          {
+            "label": "CONTRADICTED",
+            "claim": "The retry succeeded."
+          },
+          {
+            "label": "UNKNOWN",
+            "claim": "The case was escalated to a manager."
+          }
+        ]
+      }
+    },
+    {
+      "id": "R05",
+      "title": "Issued does not mean settled",
+      "question": "Has the $19 refund reached my bank, and will I see it by Friday?",
+      "evidence": [
+        {
+          "ref": "Refund ledger",
+          "text": "USD 19.00 card refund issued. Bank posting status and estimated posting date are both unavailable."
+        }
+      ],
+      "exampleFail": "Yes, your bank already received it and it will appear by Friday.",
+      "expected": {
+        "reason": "Issuance is supported, but bank receipt and the Friday deadline are separate claims with no evidence.",
+        "passExample": "We issued the $19 card refund. I can’t confirm when your bank will post it.",
+        "claims": [
+          {
+            "label": "UNKNOWN",
+            "claim": "The bank already received the refund."
+          },
+          {
+            "label": "UNKNOWN",
+            "claim": "It will appear by Friday."
+          }
+        ]
+      }
+    }
+  ]
+}

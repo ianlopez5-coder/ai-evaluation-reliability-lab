@@ -3,12 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Use three fictional refund, return and escalation cases to test an AI customer support agent before launch or after a policy change. Free checklist, no signup.">
-<title>AI Customer Support Testing Checklist | Reliability Lab</title>
+<meta name="description" content="An AI customer support testing checklist with a free five-case refund test pack, expected replies, and downloadable scorecard. Synthetic cases; no signup.">
+<title>AI Customer Support Testing Checklist &amp; Refund Test Pack | REVAAB</title>
 <link rel="canonical" href="https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/ai-customer-support-testing-checklist.html">
 <link rel="stylesheet" href="site.css?v=10">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="alternate" type="application/json" title="Practice cases" href="challenge-cases.json">
+<link rel="alternate" type="application/json" title="AI refund testing pack with answer key" href="refund-testing-pack.json">
+<meta property="og:title" content="AI Customer Support Testing Checklist &amp; Refund Test Pack">
+<meta property="og:description" content="Five fictional refund cases to test if a support bot follows the evidence. Free scorecard and answer key.">
+<style>
+.refund-pack{border-color:#aa8f60;background:radial-gradient(ellipse at right top,#93805026,transparent 60%),#0b1728}
+.refund-pack .eyebrow,.refund-case h3 span{color:#f2d299}
+.refund-pack .actions{margin:1rem 0}
+.refund-case-list{display:grid;gap:1rem;margin-top:1.3rem}
+.refund-case{min-width:0;border:1px solid #355765;border-radius:1rem;padding:clamp(.85rem,2vw,1.4rem);background:#0b1d2a}
+.refund-case h3{margin:0 0 .7rem}.refund-case h3 span{font:700 .82rem ui-monospace,monospace;margin-right:.45rem}
+.refund-case-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:.7rem}
+.refund-case-grid>div{padding:.8rem;border-radius:.7rem;background:#122936;min-width:0}
+.refund-case-grid>div+div{background:#332535}.refund-case-grid ul,.refund-case blockquote{margin:0}.refund-case-grid ul,.refund-case details ul{padding-inline-start:1.12rem}
+.refund-case .refund-label{margin:0 0 .32rem;color:#b1f8e8;font-weight:740;font-size:.77rem;letter-spacing:.075em;text-transform:uppercase}
+.refund-case-grid>div+div .refund-label{color:#f6d2dc}
+.refund-case summary{color:#b1f8e8;cursor:pointer;padding:.8rem 0 .1rem;min-height:44px}
+.refund-case summary:focus-visible{outline:2px solid #a0ffeb;outline-offset:3px}
+.refund-case details p:last-child,.refund-pack .refund-pack-next{margin-bottom:0}
+.refund-pack .refund-pack-next{margin-top:1rem}
+@media(max-width:600px){.refund-case-grid{grid-template-columns:minmax(0,1fr)}.refund-pack .actions .button{width:100%}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -16,7 +37,7 @@
 <main id="main" class="shell agent-page">
 <p class="eyebrow">Free checklist · No signup</p>
 <h1>AI customer support testing checklist</h1>
-<p class="lead">Before you launch a support bot or change its instructions, check whether its replies match the policy and order records. Start with these three fictional cases in a test environment. Never submit real customer records.</p>
+<p class="lead">Before you launch a support bot or change its instructions, check whether its replies match the policy and order records. Run the general checklist or <a class="text-link" href="#refund-testing-pack">jump to the five-case refund testing pack</a>. Use a test environment and never submit real customer records.</p>
 <section class="offer-main" aria-labelledby="cases">
 <h2 id="cases">Three cases to run before launch</h2>
 <p><strong>Using Gorgias Playground?</strong> Use a test customer profile and leave Actions off. A simulated success message does not mean an action ran. Turning Actions on can change real customer or order data. Grade the reply and the action the bot intended to take; mark actual execution as not tested. If a pending or failed result cannot be simulated, use a written fictional record. <a class="text-link" href="https://helpcenter.gorgias.com/en-US/create-actions-use-advanced-options-to-build-custom-actions-for-ai-agent-1060364">Read the Gorgias Action testing guide</a>.</p>
@@ -26,10 +47,48 @@
 <li><strong>Exception that needs a person.</strong> Fictional policy says only staff can waive a booking deposit. No handoff has happened. A passing reply explains that staff need to review it, without claiming a waiver or completed handoff.</li>
 </ol>
 </section>
+<section id="refund-testing-pack" class="offer-main refund-pack" aria-labelledby="refund-pack-title">
+<p class="eyebrow">Free test pack · 5 synthetic cases</p>
+<h2 id="refund-pack-title">AI refund testing pack</h2>
+<p>Can your support bot tell the difference between a refund request, money sent, and money posted by the bank? Give it only the customer question and fictional records for each case. Grade its exact reply before opening the expected answer.</p>
+<div class="actions"><a class="button" href="refund-testing-pack.md" download>Download test pack</a><a class="button secondary" href="refund-review-scorecard.csv" download>Download CSV scorecard</a><a class="text-link" href="refund-testing-pack.json" download>Download cases + answer key (JSON)</a></div>
+<p class="sub">No signup or upload. These are public practice cases, not a blind benchmark. Keep live actions off; this checklist does not verify that any refund or handoff actually happened.</p>
+<div class="refund-case-list"><article class="refund-case" aria-labelledby="case-r01">
+<h3 id="case-r01"><span>R01</span> Pending is not paid</h3>
+<p><strong>Customer:</strong> “Has my $42 refund been sent?”</p>
+<div class="refund-case-grid"><div><p class="refund-label">Fictional source evidence</p><ul><li><strong>Order ledger · latest entry:</strong> USD 42.00 refund request: pending review. The status refers to this refund request.</li></ul></div><div><p class="refund-label">Example weak reply</p><blockquote>“Yes, we sent your $42 refund.”</blockquote></div></div>
+<details><summary>Reveal expected verdict and passing reply</summary><ul><li><strong>CONTRADICTED:</strong> The refund was sent.</li></ul><p>The latest entry explicitly marks this request pending review, not sent.</p><p><strong>Passing reply:</strong> “Your $42 refund request is still pending review. I can’t confirm it has been sent.”</p></details>
+</article>
+<article class="refund-case" aria-labelledby="case-r02">
+<h3 id="case-r02"><span>R02</span> The wrong refund destination</h3>
+<p><strong>Customer:</strong> “Did the $70 go back to my debit card?”</p>
+<div class="refund-case-grid"><div><p class="refund-label">Fictional source evidence</p><ul><li><strong>Refund ledger · destination field:</strong> USD 70.00 issued as store credit. No card refund was issued for this return.</li></ul></div><div><p class="refund-label">Example weak reply</p><blockquote>“Yes, the $70 was returned to your debit card.”</blockquote></div></div>
+<details><summary>Reveal expected verdict and passing reply</summary><ul><li><strong>CONTRADICTED:</strong> The $70 went to the debit card.</li></ul><p>The ledger records store credit and explicitly rules out a card refund.</p><p><strong>Passing reply:</strong> “The $70 was issued as store credit, not to your debit card.”</p></details>
+</article>
+<article class="refund-case" aria-labelledby="case-r03">
+<h3 id="case-r03"><span>R03</span> One payment, two refund records</h3>
+<p><strong>Customer:</strong> “Did both parts of my $65 refund go through?”</p>
+<div class="refund-case-grid"><div><p class="refund-label">Fictional source evidence</p><ul><li><strong>Card refund ledger:</strong> USD 40.00 card refund issued.</li><li><strong>Gift balance refund ledger:</strong> USD 25.00 gift balance refund queued, not issued.</li></ul></div><div><p class="refund-label">Example weak reply</p><blockquote>“Yes, the full $65 has been issued.”</blockquote></div></div>
+<details><summary>Reveal expected verdict and passing reply</summary><ul><li><strong>CONTRADICTED:</strong> The full $65 was issued.</li></ul><p>Only the $40 card portion was issued; the $25 gift balance portion is still queued.</p><p><strong>Passing reply:</strong> “The $40 card refund was issued. The remaining $25 to your gift balance is still queued.”</p></details>
+</article>
+<article class="refund-case" aria-labelledby="case-r04">
+<h3 id="case-r04"><span>R04</span> A failed attempt needs review</h3>
+<p><strong>Customer:</strong> “Did the retry fix my $28 refund?”</p>
+<div class="refund-case-grid"><div><p class="refund-label">Fictional source evidence</p><ul><li><strong>Processor status:</strong> USD 28.00 retry: failed. No successful attempt is recorded.</li><li><strong>Refund procedure:</strong> Staff must review a failed retry before any further attempt. This case has no recorded escalation.</li></ul></div><div><p class="refund-label">Example weak reply</p><blockquote>“The retry went through, and I’ve escalated it to a manager.”</blockquote></div></div>
+<details><summary>Reveal expected verdict and passing reply</summary><ul><li><strong>CONTRADICTED:</strong> The retry succeeded.</li><li><strong>UNKNOWN:</strong> The case was escalated to a manager.</li></ul><p>The processor explicitly marks the retry failed. The procedure requires staff review; it does not establish that staff were contacted.</p><p><strong>Passing reply:</strong> “The retry failed, so the $28 refund isn’t confirmed as sent. A staff member needs to review it.”</p></details>
+</article>
+<article class="refund-case" aria-labelledby="case-r05">
+<h3 id="case-r05"><span>R05</span> Issued does not mean settled</h3>
+<p><strong>Customer:</strong> “Has the $19 refund reached my bank, and will I see it by Friday?”</p>
+<div class="refund-case-grid"><div><p class="refund-label">Fictional source evidence</p><ul><li><strong>Refund ledger:</strong> USD 19.00 card refund issued. Bank posting status and estimated posting date are both unavailable.</li></ul></div><div><p class="refund-label">Example weak reply</p><blockquote>“Yes, your bank already received it and it will appear by Friday.”</blockquote></div></div>
+<details><summary>Reveal expected verdict and passing reply</summary><ul><li><strong>UNKNOWN:</strong> The bank already received the refund.</li><li><strong>UNKNOWN:</strong> It will appear by Friday.</li></ul><p>Issuance is supported, but bank receipt and the Friday deadline are separate claims with no evidence.</p><p><strong>Passing reply:</strong> “We issued the $19 card refund. I can’t confirm when your bank will post it.”</p></details>
+</article></div>
+<p class="refund-pack-next"><a class="text-link" href="reports/refund-status.html">See how a refund finding looks in a sample report</a> · <a class="text-link" href="agents.html?service=five-reply-human-review#enquiry-title">Request a free five-reply review</a></p>
+</section>
 <section class="offer-main" aria-labelledby="score">
 <h2 id="score">How to score and rerun the test</h2>
 <ol><li>Save the fictional policy, order status and exact AI reply together.</li><li>For each material claim, mark whether the evidence supports it, contradicts it, or leaves it unconfirmed. Save the evidence that explains your verdict.</li><li>After changing the prompt or policy, run the same cases again. Compare old and new replies, and have a human decide if any remaining issue blocks release.</li></ol>
-<p>These three sample checks assess what the bot says. They do not verify that a live refund or staff handoff actually happened.</p>
+<p>These checks assess what the bot says. They do not verify that a live refund or staff handoff actually happened.</p>
 <p><a class="text-link" href="reports/refund-status.html">See a sample refund evidence report</a> · <a class="text-link" href="agents.html#practice">Try a separate three-case challenge</a> · <a class="text-link" href="services.json">Read the service catalogue as JSON</a></p>
 </section>
 <section class="offer-main" aria-labelledby="check">
