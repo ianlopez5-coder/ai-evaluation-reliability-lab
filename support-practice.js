@@ -118,8 +118,23 @@
     target.dataset.matched=String(matched);
     target.replaceChildren(node("h5",matched?"✓ Correct verdict":"↺ Not quite — here’s why","case-feedback-title"));
     target.dataset.verdict=answer.verdict;target.append(node("p","Your verdict: "+readable[choice]+" · Expected verdict: "+readable[answer.verdict],"practice-verdict"));
-    row(target,"Exact claim",answer.flaggedClaim);row(target,"Supplied evidence",answer.evidence);
-    target.append(node("p",answer.explanation));row(target,"Safer rewrite",answer.saferRewrite);
+    const file=caseFiles[answer.id];
+    const pivotal=file?.[2][file[1]];
+    const saferReplies={
+      "refund-status":"We’ve received your refund request and it’s still under review. I can’t confirm an approval or a payout date yet.",
+      "return-exception":"Personalized items need a manual exception, even within 30 days. Your request can be reviewed by our support team, but I can’t confirm that the return will be accepted.",
+      "missing-parcel":"Tracking shows your parcel shipped, but I don’t see a delivery confirmation yet. Please check the tracking link again for the next update."
+    };
+    const debrief=node("section",undefined,"case-closed");
+    const heading=node("h6","Case closed","case-closed-label");
+    debrief.append(heading);
+    const proof=node("div",undefined,"case-closed-proof");
+    row(proof,pivotal?"Decisive evidence · "+pivotal[0]:"Decisive evidence",pivotal?.[1]??answer.evidence);
+    proof.append(node("p",answer.explanation,"case-closed-explanation"));
+    const reply=node("div",undefined,"case-closed-reply");
+    row(reply,"What we’d send",saferReplies[answer.id]??answer.saferRewrite);
+    debrief.append(proof,reply);
+    target.append(debrief);
     if (answer.id==="refund-status") {
       const links=node("div",undefined,"actions");
       for (const [label,url,filename] of [["Inspect refund report","reports/refund-status.html",null],["Download PDF","reports/refund-status.pdf","refund-status.pdf"],["Download JSON","reports/refund-status.json","refund-status.json"]]) {
