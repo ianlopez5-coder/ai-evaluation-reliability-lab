@@ -314,3 +314,19 @@ body{font-size:17px;line-height:1.7;letter-spacing:.004em}h1,h2,h3,h4,.brand{fon
   .practice-page #practice{padding:10px}
   #practice .practice-card{padding:9px;min-width:0}
 }
+
+#practice .case-brief{color:var(--room-violet);font-family:Georgia,"Times New Roman",serif;line-height:1.35;font-size:clamp(1.08rem,2.4vw,1.32rem);margin:.2rem 0 .8rem}
+#practice .case-evidence-lab{padding:clamp(12px,2vw,20px);margin:0 0 16px;border:1px solid #9977a8;border-radius:15px;background:#211829}
+#practice .case-evidence-lab h5{font:700 1.22rem Georgia,"Times New Roman",serif;color:#f7ddff;margin:0 0 .35rem}
+#practice .case-evidence-lab p{margin:.25rem 0 .7rem;color:var(--room-muted);font-size:.9rem;line-height:1.42}
+#practice .case-evidence-lines{display:grid;gap:7px;margin:.4rem 0}
+#practice .case-evidence-pin{background:#33213c;color:var(--room-text);border:1px solid #9474a0;border-radius:10px;min-height:48px;display:grid;grid-template-columns:minmax(6rem,.27fr) minmax(0,1fr);gap:.2rem .65rem;align-items:center;text-align:left;padding:.55rem .72rem;line-height:1.35;overflow-wrap:anywhere}
+#practice .case-evidence-pin small{color:#ead0f9;text-transform:uppercase;font-size:.71rem;letter-spacing:.04em}
+#practice .case-evidence-pin strong{font-size:.93rem}
+#practice .case-evidence-pin:not(:disabled):hover{background:#493050;border-color:#f4cef9}
+#practice .case-evidence-pin[data-pin=decisive]{background:#1d3d2b;border-color:#9ce8b2}
+#practice .case-evidence-pin[data-pin=reconsider]{background:#483324;border-color:#eec18a}
+#practice .case-evidence-pin:disabled{opacity:.7;cursor:default}
+#practice .case-evidence-feedback{min-height:1.5em;margin:.65rem 0 0}
+#practice fieldset:disabled{opacity:.67}
+@media(max-width:460px){#practice .case-evidence-pin{grid-template-columns:1fr}}
