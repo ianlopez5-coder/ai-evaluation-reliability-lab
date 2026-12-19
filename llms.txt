@@ -1,6 +1,6 @@
 # AI Evaluation & Reliability Lab
 
-> Independent, human-led review of customer-facing AI responses for businesses worldwide. Public self-guided challenges are free. A complimentary human-led introductory review covers up to five synthetic replies in one workflow, subject to scope confirmation. Larger and other personalized reviews are paid, quote on request.
+> Independent, human-led review of customer-facing AI responses for businesses worldwide. Public self-guided challenges are free. A complimentary human-led introductory review covers up to five synthetic replies in one workflow, subject to scope confirmation. Four planned monthly subscriptions are open for pre-launch interest only. No signup, payment or commitment.
 
 ## Discovery
 - [Three-case AI support challenge](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html#challenge): Free illustrative self-check; expected behavior, no signup or evaluation endpoint.
@@ -10,9 +10,9 @@
 - [Legacy combined challenge JSON](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/challenge.json): Machine-readable cases and follow-up service ID.
 - [AI customer support testing checklist](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/ai-customer-support-testing-checklist.html): Static, no-signup testing instructions for refund, return and handoff replies.
 - [Complimentary five-reply introductory review](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html?service=five-reply-human-review#enquiry-title): Complimentary scoped introductory review request, not an order. Select `five-reply-human-review` as service ID.
-- [Agent discovery and pilot enquiry](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html): Steps for agents and a browser enquiry builder.
+- [Agent discovery and enquiry](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html): Steps for agents and a browser enquiry builder.
 - [Service catalogue](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/services.json): Stable service IDs, availability, and the enquiry channel.
-- [Evaluation request schema](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/evaluation-request.schema.json): Non-confidential pilot enquiry format.
+- [Evaluation request schema](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/evaluation-request.schema.json): Non-confidential review enquiry format.
 - [Example evaluation request](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/evaluation-request.example.json): Illustrative sample.
 - [Evaluation result schema](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/evaluation-result.schema.json): Evidence references, findings, and review authority.
 - [Synthetic demonstrations](https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#example): Illustrative examples with downloadable structured results.
