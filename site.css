@@ -280,3 +280,23 @@ body{font-size:17px;line-height:1.7;letter-spacing:.004em}h1,h2,h3,h4,.brand{fon
 @keyframes room-correct{from{opacity:.5;transform:translateY(5px) scale(.98)}to{opacity:1;transform:none}}
 @media(max-width:640px){#practice .case-comparison{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#practice .practice-reveal[data-matched=true] .case-feedback-title{animation:none}}
+
+
+/* Keep the first case close to the entry point, including on narrow screens. */
+#practice .practice-heading{flex-direction:row;align-items:flex-start;gap:8px;flex-wrap:wrap}
+#practice .practice-heading h3{margin:0;font-size:clamp(1.9rem,4.5vw,3rem)}
+#practice .practice-heading p{margin:.32rem 0 .65rem;line-height:1.4}
+#practice .practice-badge{padding:.28rem .62rem;white-space:nowrap}
+#practice .practice-progress{margin:.2rem 0 .55rem;padding:.6rem .8rem}
+#practice .case-jump{margin:0 0 .6rem}
+#practice .case-jump summary{width:fit-content;padding:.4rem 0;cursor:pointer;color:var(--room-violet)}
+#practice .practice-navigator{margin:.25rem 0 .5rem}
+#practice #practice-status{font-size:.83rem;margin:.15rem 0 .55rem;color:var(--room-muted)}
+#practice .practice-card form>.button{color:#281439;background:#e5c2ff;border:1px solid #f7e7ff;font-weight:700}
+#practice .practice-card form>.button:not(:disabled):hover{background:#f2dfff}
+#practice .practice-card form>.button:disabled{opacity:.6;cursor:not-allowed}
+#practice .practice-reveal[data-matched=true] .case-feedback-title{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+#practice .practice-reveal[data-matched=true] .case-feedback-title::before{content:"";display:inline-block;width:2.2rem;height:2.2rem;flex:0 0 2.2rem;border:2px solid #a3f4b5;border-radius:50%;background:radial-gradient(circle at center,#a3f4b540 40%,transparent 42%),#244a35;box-shadow:inset 0 0 0 4px #244a35,inset 0 0 0 5px #a3f4b57a,0 0 0 5px #a3f4b520}
+#practice .practice-reveal[data-matched=true] .case-feedback-title::after{content:"";width:1.55rem;height:1.55rem;background:radial-gradient(circle at 25% 25%,#fff0a6 0 8%,transparent 9%),radial-gradient(circle at 75% 34%,#e6c6ff 0 10%,transparent 11%),radial-gradient(circle at 46% 75%,#adf6bb 0 9%,transparent 10%);animation:room-sparks .56s ease-out both}
+@keyframes room-sparks{from{transform:scale(.45);opacity:0}70%{transform:scale(1.18);opacity:1}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){#practice .practice-reveal[data-matched=true] .case-feedback-title::after{animation:none}}
