@@ -323,3 +323,5 @@ body{font-size:17px;line-height:1.7;letter-spacing:.004em}h1,h2,h3,h4,.brand{fon
 .offline-brand-lockup{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:8px}
 .offline-brand-lockup .offline-kicker{margin:0}
 @media(max-width:430px){.brand .brand-mark{width:32px;height:32px;flex:0 0 32px}.brand{gap:8px}.revaab-seal{padding:4px 11px 4px 13px}}
+
+#plans .plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0 24px}#plans .card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}#plans .card h3,#plans .plan-price{margin:0}#plans .card .button{margin-top:auto}#plans .plan-price strong{font:700 clamp(1.6rem,3vw,2.4rem)/1.1 Georgia,serif;color:#f1d39c}#plans .plan-price span{white-space:nowrap;color:#d5c8b3}#plans .plan-recommended{border-color:#c5a46d}#plans .plan-recommended .eyebrow{margin:0;color:#f1d39c}@media(max-width:600px){#plans .plan-grid{grid-template-columns:minmax(0,1fr)}}

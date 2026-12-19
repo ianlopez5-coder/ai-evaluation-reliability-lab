@@ -38,7 +38,7 @@ function subjectFor(serviceId) {
 }
 function updateServiceCopy() {
   const humanReview = service.value === humanReviewService;
-  enquiryTitle.textContent = humanReview ? "Request a complimentary five-reply review" : "Request a paid pilot quote";
+  enquiryTitle.textContent = humanReview ? "Request a complimentary five-reply review" : "Discuss an existing review scope";
   enquiryScope.textContent = humanReview ? "Describe one workflow and the issue you want checked. A human evaluator can review up to five synthetic replies from one workflow at no charge, subject to scope confirmation. Larger or other personalized reviews require agreed paid terms. Do not include the replies, customer records or private policies in this initial enquiry." : paidScope;
   directEmail.href = "mailto:evaluationreliabilitylabs@gmail.com?subject=" + encodeURIComponent(subjectFor(service.value));
   clearDraft();

@@ -5,7 +5,7 @@
   "agentGuide": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html",
   "areaServed": "Worldwide",
   "commercialStatus": "enquiry_only",
-  "pricing": "Free self-guided challenge, public synthetic examples and a complimentary introductory human-led review of up to five synthetic replies from one workflow, subject to scope confirmation. Larger and other personalized reviews are paid, quote on request.",
+  "pricing": "Four optional month-to-month USD subscription plans. Requests only; no enrolment or payment. A separate one-time introductory synthetic review remains complimentary.",
   "paymentsEnabled": false,
   "automatedSubmission": false,
   "finalEvaluationAuthority": "human_reviewer",
@@ -71,7 +71,8 @@
         "Human-readable PDF and structured JSON where agreed"
       ],
       "pricingModel": "quote_on_request",
-      "paymentRequired": true
+      "paymentRequired": true,
+      "legacyCompatibility": true
     },
     {
       "id": "pre-launch-review",
@@ -143,7 +144,7 @@
   "pricingModel": "quote_on_request",
   "humanScopeApprovalRequired": true,
   "proprietaryEvaluatorAccess": false,
-  "pricingModelScope": "Quote on request for paid services; complimentary introductory review and public self-guided samples are free.",
+  "pricingModelScope": "The subscriptionPlans field is the current paid offer. Older services and request schema IDs remain for compatibility; they are not subscription checkout or ordering.",
   "challenge": {
     "page": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/agents.html#challenge",
     "data": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/challenge.json",
@@ -156,5 +157,65 @@
     "practiceOnly": true
   },
   "humanEvaluationPaymentRequired": false,
-  "paidServicesRequirePayment": true
+  "paidServicesRequirePayment": true,
+  "subscriptionPlans": {
+    "currency": "USD",
+    "interval": "month",
+    "billingTerms": "Month-to-month. Scope and terms confirmed before billing; no automatic enrolment or payment on this site.",
+    "url": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#plans",
+    "enquiryMode": "email_draft",
+    "matchedScenario": "Same customer situation before and after a change, one AI reply per version.",
+    "input": "Customer supplies AI replies and approved policy references from synthetic or de-identified cases only after arrangement. No production access.",
+    "plans": [
+      {
+        "id": "starter",
+        "name": "Starter",
+        "priceUSD": 49.99,
+        "maxReplies": 5,
+        "maxMatchedScenarios": 0,
+        "maxWorkflows": 1,
+        "batches": 1,
+        "deliverable": "One concise, evidence-linked scorecard.",
+        "detailsUrl": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#plan-starter",
+        "enquiryUrl": "mailto:evaluationreliabilitylabs@gmail.com?subject=REVAAB%20Labs%20Starter%20subscription%20enquiry&body=Hello%20REVAAB%20Labs%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20discuss%20the%20Starter%20subscription.%0D%0AWorkflow(s)%3A%0D%0AReview%20objective%3A%0D%0AReply%20contact%3A%0D%0A%0D%0ANon-confidential%20information%20only%2C%20please."
+      },
+      {
+        "id": "team",
+        "name": "Team",
+        "priceUSD": 149,
+        "maxReplies": 15,
+        "maxMatchedScenarios": 0,
+        "maxWorkflows": 2,
+        "batches": 1,
+        "deliverable": "Evidence-linked scorecard and prioritized fixes.",
+        "detailsUrl": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#plan-team",
+        "enquiryUrl": "mailto:evaluationreliabilitylabs@gmail.com?subject=REVAAB%20Labs%20Team%20subscription%20enquiry&body=Hello%20REVAAB%20Labs%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20discuss%20the%20Team%20subscription.%0D%0AWorkflow(s)%3A%0D%0AReview%20objective%3A%0D%0AReply%20contact%3A%0D%0A%0D%0ANon-confidential%20information%20only%2C%20please."
+      },
+      {
+        "id": "release",
+        "name": "Release",
+        "priceUSD": 349,
+        "maxReplies": 60,
+        "maxMatchedScenarios": 30,
+        "maxWorkflows": 2,
+        "batches": 1,
+        "deliverable": "Before-and-after change report and prioritized fixes.",
+        "detailsUrl": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#plan-release",
+        "enquiryUrl": "mailto:evaluationreliabilitylabs@gmail.com?subject=REVAAB%20Labs%20Release%20subscription%20enquiry&body=Hello%20REVAAB%20Labs%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20discuss%20the%20Release%20subscription.%0D%0AWorkflow(s)%3A%0D%0AReview%20objective%3A%0D%0AReply%20contact%3A%0D%0A%0D%0ANon-confidential%20information%20only%2C%20please.",
+        "recommendedFor": "Teams shipping prompt or policy updates"
+      },
+      {
+        "id": "portfolio",
+        "name": "Portfolio",
+        "priceUSD": 699,
+        "maxReplies": 120,
+        "maxMatchedScenarios": 60,
+        "maxWorkflows": 4,
+        "batches": 2,
+        "deliverable": "Two review batches, grouped summary and prioritized fixes.",
+        "detailsUrl": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/#plan-portfolio",
+        "enquiryUrl": "mailto:evaluationreliabilitylabs@gmail.com?subject=REVAAB%20Labs%20Portfolio%20subscription%20enquiry&body=Hello%20REVAAB%20Labs%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20discuss%20the%20Portfolio%20subscription.%0D%0AWorkflow(s)%3A%0D%0AReview%20objective%3A%0D%0AReply%20contact%3A%0D%0A%0D%0ANon-confidential%20information%20only%2C%20please."
+      }
+    ]
+  }
 }
