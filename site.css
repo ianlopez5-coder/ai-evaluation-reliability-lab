@@ -352,3 +352,11 @@ body{font-size:17px;line-height:1.7;letter-spacing:.004em}h1,h2,h3,h4,.brand{fon
 #practice .confidence-reflection p{margin:0;line-height:1.45;color:#f3e6e0}
 #practice .confidence-summary{border-top:1px solid #a790ac;margin:12px 0 0;padding-top:11px;color:var(--room-muted);font-size:.9rem}
 @media(max-width:520px){#practice .confidence-field{padding:10px 8px;margin:14px 0 16px}#practice .confidence-grid{gap:5px}#practice .confidence-choice{gap:4px;padding:5px 3px;font-size:.75rem}#practice .confidence-bars{display:none}#practice .confidence-reflection{padding:10px}}
+
+/* REVAAB signature: restrained champagne-gold architecture, shared public headers. */
+.brand-lockup{gap:4px}
+.brand .revaab-seal{border-radius:2px;border-color:#f7dba0;background:linear-gradient(115deg,#ad7d3c,#f8e2a6 40%,#d7ad66 75%,#b88541);color:#122032;padding:6px 12px 6px 14px;font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.17em;box-shadow:0 0 0 2px #c5a46d30,0 4px 12px #0005;text-shadow:0 1px #fff1c777}
+.brand .revaab-seal::before{inset:2px;border-radius:0;border-color:#74501da6}
+.brand .brand-name{font-family:Optima,Candara,"Segoe UI",Arial,sans-serif;font-weight:500;letter-spacing:.034em;color:#f8ebd2;line-height:1.15;white-space:nowrap}
+.brand .brand-name small{font-family:var(--font);font-size:.59rem;letter-spacing:.075em;color:#bdc5c8;font-weight:650;margin-top:2px}
+@media(max-width:600px){.brand .brand-name small{display:none}.brand .brand-name{font-size:.91rem}.brand .revaab-seal{padding:5px 10px 5px 12px;font-size:.79rem}.brand-lockup{gap:3px}}
