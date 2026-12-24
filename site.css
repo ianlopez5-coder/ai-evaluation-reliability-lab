@@ -360,3 +360,6 @@ body{font-size:17px;line-height:1.7;letter-spacing:.004em}h1,h2,h3,h4,.brand{fon
 .brand .brand-name{font-family:Optima,Candara,"Segoe UI",Arial,sans-serif;font-weight:500;letter-spacing:.034em;color:#f8ebd2;line-height:1.15;white-space:nowrap}
 .brand .brand-name small{font-family:var(--font);font-size:.59rem;letter-spacing:.075em;color:#bdc5c8;font-weight:650;margin-top:2px}
 @media(max-width:600px){.brand .brand-name small{display:none}.brand .brand-name{font-size:.91rem}.brand .revaab-seal{padding:5px 10px 5px 12px;font-size:.79rem}.brand-lockup{gap:3px}}
+
+/* A small engraved-metal bevel echoes the raised wordmark in the masthead. */
+.brand .revaab-seal{color:#192c3b;text-shadow:-.45px -.4px #fff4cf,.5px .5px #4b5d68,1px 1px #263541,1.6px 1.7px 1.2px #64441c8c;box-shadow:0 0 0 2px #c5a46d30,0 4px 12px #0006,inset 0 1px 1px #fff2cf,inset 0 -1px 1px #814f2260}
