@@ -363,3 +363,15 @@ body{font-size:17px;line-height:1.7;letter-spacing:.004em}h1,h2,h3,h4,.brand{fon
 
 /* A small engraved-metal bevel echoes the raised wordmark in the masthead. */
 .brand .revaab-seal{color:#192c3b;text-shadow:-.45px -.4px #fff4cf,.5px .5px #4b5d68,1px 1px #263541,1.6px 1.7px 1.2px #64441c8c;box-shadow:0 0 0 2px #c5a46d30,0 4px 12px #0006,inset 0 1px 1px #fff2cf,inset 0 -1px 1px #814f2260}
+
+/* Scale the same sculpted brass signature to the shared header. */
+.brand .revaab-seal{
+  border-radius:2px;border-color:#e4bf7a;color:#ffeab3;
+  background:linear-gradient(125deg,#5a3912,#a17a39 35%,#69471b 65%,#473013);
+  box-shadow:0 0 0 1px #c5a46d44,0 3px 8px #0006,inset 0 1px 1px #ffe5a280,inset 0 -1px 1px #291707a0;
+  text-shadow:0 -.4px #fff8de,.55px .6px #b47d34,1px 1.2px #624018,1.6px 2px 1.8px #271704;
+  font-weight:700;letter-spacing:.16em;padding:6px 12px 7px 14px
+}
+.brand .revaab-seal::before{border-color:#e9c57885;inset:2px}
+.brand .brand-name{color:#fff0d2;letter-spacing:.043em}
+@media(max-width:600px){.brand .revaab-seal{font-size:.79rem;padding:5px 10px 6px 12px}}
