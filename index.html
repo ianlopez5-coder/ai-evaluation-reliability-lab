@@ -88,77 +88,45 @@
 .home-intro::before{background:linear-gradient(90deg,#061018 0%,#061018f7 26%,#06101890 53%,#0710180d 88%),linear-gradient(0deg,#071018 0%,transparent 28%),url("lens-hero-cinematic.webp") center/cover no-repeat;filter:none;opacity:1}
 .home-intro::after{animation:none;opacity:.48}
 .home-intro .hero-copy{padding:clamp(3.6rem,7vw,6.65rem) 0;max-width:none;min-width:0}
-/* REVAAB | forged gold, precision-cut frame. The lockup is live HTML, not artwork. */
-.home-intro .masthead{
-  width:min(100%,41rem);text-align:center;margin:0 0 clamp(2rem,3.6vw,3.2rem);
-}
+/* REVAAB | Sculpted brass signature. Deliberate spacing, architectural frame. */
+.home-intro .masthead{width:max-content;max-width:100%;text-align:center;margin:0 0 clamp(2rem,4vw,3.5rem)}
 .home-intro .masthead-seal{
-  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
-  width:100%;box-sizing:border-box;min-width:0;white-space:nowrap;overflow:hidden;margin:0;
-  padding:.34em .36em .44em .43em;border:2px solid transparent;border-radius:5px;
+  display:block;position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
+  width:100%;max-width:100%;white-space:nowrap;margin:0;
+  padding:.31em .52em .36em .65em;border:1px solid #e6c27a;border-radius:3px;
   background:
-    radial-gradient(ellipse at 47% 0%,#cc9b471c,transparent 65%) padding-box,
-    repeating-linear-gradient(0deg,#fff2ba06 0px,#fff2ba06 1px,#00000007 1px,#00000007 3px) padding-box,
-    linear-gradient(125deg,#16222a 0%,#252a2b 24%,#111b24 53%,#0c141c 100%) padding-box,
-    linear-gradient(145deg,#fff0bf 0%,#b58742 19%,#eac47b 36%,#6b421c 62%,#f9dc9b 85%,#8c6229 100%) border-box;
-  color:#f9e4ac;
-  font:850 clamp(3.6rem,7.7vw,7.25rem)/1 var(--display,system-ui,sans-serif);
-  letter-spacing:.045em;
-  box-shadow:0 0 0 1px #fbdfa675,0 0 0 5px #080f18,0 0 0 6px #cdac6470,
-    0 0 35px #c8994833,0 18px 40px #000b,inset 0 0 0 5px #0b141d,
-    inset 0 0 0 6px #c79b5266,inset 0 2px 2px #ffe4ab8a,inset 0 -5px 7px #000c;
+    linear-gradient(150deg,#ffe6ab24,transparent 29%,#5b360d40 62%,#ffe6ab1a),
+    repeating-linear-gradient(0deg,#fff3bc06 0px,#fff3bc06 1px,#613b0d06 1px,#613b0d06 3px),
+    linear-gradient(130deg,#513411 0%,#9a6e2c 23%,#745020 55%,#432c11 100%);
+  color:#ffe9af;
+  font:700 clamp(2.6rem,6.2vw,6rem)/1.04 Georgia,"Times New Roman",serif;
+  letter-spacing:.105em;
+  text-shadow:0 -1px 0 #fff7dd,1px 1px 0 #d9a24b,2px 2px 0 #b4772b,3px 3px 0 #7e4c17,4px 4px 0 #55320a,5px 6px 6px #261609b8,0 1px 1px #fff7d54d;
+  box-shadow:0 0 0 1px #ad8043,0 0 0 4px #31261c,0 0 0 5px #c69e5e55,0 18px 38px #0009,inset 0 0 0 3px #d3ad6740,inset 0 2px 2px #fff1bf96,inset 0 -3px 3px #160e04ab
 }
 .home-intro .masthead-seal::before{
-  position:absolute;content:"";pointer-events:none;inset:11px;border-radius:1px;z-index:-1;
-  background:
-    linear-gradient(95deg,#ffe7b822,transparent 48%) left top/47% 1px no-repeat,
-    linear-gradient(90deg,transparent,#ffe7b822) right bottom/47% 1px no-repeat,
-    linear-gradient(140deg,transparent 32%,#f3d9950b 50%,transparent 68%) center/100% 100% no-repeat;
+  position:absolute;content:"";pointer-events:none;inset:5px;border:1px solid #efca785e;border-radius:1px;z-index:-1;
+  background:linear-gradient(135deg,transparent 31%,#fff4cf15 45%,#fff7d14d 50%,#fff0c715 55%,transparent 69%) 130% 0/260% 100% no-repeat;
+  animation:revaab-metal-glint 2.2s .15s ease-out 1 both
 }
 .home-intro .masthead-seal::after{
-  content:"";pointer-events:none;position:absolute;inset:12px;z-index:-1;
-  background:
-    linear-gradient(#ffe5ad,#b47e39) left top/2px 19px no-repeat,linear-gradient(90deg,#ffe5ad,#b47e39) left top/19px 2px no-repeat,
-    linear-gradient(#ffe5ad,#b47e39) right top/2px 19px no-repeat,linear-gradient(90deg,#b47e39,#ffe5ad) right top/19px 2px no-repeat,
-    linear-gradient(#957344,#f5da98) left bottom/2px 19px no-repeat,linear-gradient(90deg,#f5da98,#957344) left bottom/19px 2px no-repeat,
-    linear-gradient(#957344,#f5da98) right bottom/2px 19px no-repeat,linear-gradient(90deg,#957344,#f5da98) right bottom/19px 2px no-repeat;
+  content:"";pointer-events:none;position:absolute;inset:8px;z-index:-1;border-radius:0;
+  background:linear-gradient(#ffe5a8,#ffe5a8) left top/16px 1px no-repeat,linear-gradient(#ffe5a8,#ffe5a8) left top/1px 16px no-repeat,linear-gradient(#ffe5a8,#ffe5a8) right top/16px 1px no-repeat,linear-gradient(#ffe5a8,#ffe5a8) right top/1px 16px no-repeat,linear-gradient(#cda05b,#cda05b) left bottom/16px 1px no-repeat,linear-gradient(#cda05b,#cda05b) left bottom/1px 16px no-repeat,linear-gradient(#cda05b,#cda05b) right bottom/16px 1px no-repeat,linear-gradient(#cda05b,#cda05b) right bottom/1px 16px no-repeat
 }
-.home-intro .masthead-metal{
-  display:block;color:#f9e4ac;font-weight:850;
-  text-shadow:0 -1px #fff4cf,1px 1px #bd934d,2px 2px #8c632d,3px 3px #563813,4px 4px #3b240e,5px 7px 4px #000b;
-}
-@supports ((background-clip:text) or (-webkit-background-clip:text)){
-  .home-intro .masthead-metal{
-    background:linear-gradient(180deg,#fff9db 0%,#f5dca0 18%,#ba8740 42%,#fff1c4 48%,#ffe3a4 58%,#bf8d42 79%,#91703d 100%);
-    background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:none;
-    -webkit-text-fill-color:transparent;-webkit-text-stroke:.45px #f9dda491;
-    filter:drop-shadow(0 1px #ae782f) drop-shadow(0 2px #6a481c) drop-shadow(0 4px #35200b) drop-shadow(0 5px 4px #000b) drop-shadow(0 0 14px #eec77528);
-  }
-}
+@keyframes revaab-metal-glint{0%{background-position:170% 0}100%{background-position:-70% 0}}
+@media(prefers-reduced-motion:reduce){.home-intro .masthead-seal::before{animation:none;background:none}}
 .home-intro .masthead-name{
-  display:flex;align-items:center;justify-content:center;gap:.65em;margin:.78em 0 0;
-  color:#fff0d1;font:600 clamp(1.35rem,2.8vw,2.75rem)/1.13 var(--display,system-ui,sans-serif);
-  letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;text-shadow:0 0 18px #e4bd8140,0 2px 10px #000b;
+  display:flex;align-items:center;justify-content:center;gap:.6em;margin:.65em 0 0;
+  color:#fff1d7;font:400 clamp(1.65rem,3vw,3rem)/1.15 Optima,Candara,"Segoe UI",Arial,sans-serif;
+  letter-spacing:.075em;text-shadow:0 2px 16px #0008;white-space:nowrap
 }
-.home-intro .masthead-name::before,.home-intro .masthead-name::after{
-  content:"";height:1px;flex:1;min-width:9px;background:linear-gradient(90deg,transparent,#e0b975 90%);
-}
-.home-intro .masthead-name::after{background:linear-gradient(90deg,#e0b975,transparent)}
-.home-intro .masthead-kicker{
-  display:flex;align-items:center;justify-content:center;gap:.75rem;margin:.72rem 0 0;
-  color:#a0ffeb;font-size:.7rem;font-weight:720;text-transform:uppercase;letter-spacing:.25em;
-}
+.home-intro .masthead-name::before,.home-intro .masthead-name::after{content:"";height:1px;flex:1;min-width:12px;background:linear-gradient(90deg,transparent,#d5ad68)}
+.home-intro .masthead-name::after{background:linear-gradient(90deg,#d5ad68,transparent)}
+.home-intro .masthead-kicker{display:flex;align-items:center;justify-content:center;gap:.62rem;margin:.72rem 0 0;color:#a0ffeb;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.19em}
 .home-intro .masthead-kicker::before{content:none}
 .home-intro .masthead-kicker span{color:#d9bc82}
-.home-intro h1{
-  margin:0 0 1rem;font-size:clamp(2.25rem,3.7vw,3.65rem);line-height:1.02;letter-spacing:-.05em
-}
+.home-intro h1{margin:0 0 .8rem;font-size:clamp(1.95rem,3.45vw,3.3rem);line-height:1.02;letter-spacing:-.052em}
 .home-intro h1 span{display:block;color:#a0ffeb}
-@media(forced-colors:active){
-  .home-intro .masthead-seal{border:2px solid CanvasText;background:Canvas}
-  .home-intro .masthead-metal{color:CanvasText;-webkit-text-fill-color:CanvasText;-webkit-text-stroke:0;background:none;filter:none;text-shadow:none}
-  .home-intro .masthead-name,.home-intro .masthead-kicker{color:CanvasText}
-}
 .home-intro .lead{margin:0;max-width:52ch;font-size:clamp(.98rem,1.5vw,1.16rem);line-height:1.58}
 .home-intro .actions{gap:.6rem;margin:1.35rem 0 0;align-items:center}
 .home-intro .actions .button{min-height:46px}
@@ -176,11 +144,9 @@
   .home-nav .nav-links{gap:0 .6rem;font-size:.79rem}
   .home-nav .nav-links .button.small{min-height:44px}
   .home-nav .brand-lockup small{display:none}
-  .home-intro .masthead-seal{font-size:clamp(2.55rem,10.5vw,4.9rem);padding:.38em .31em .46em .37em}
-  .home-intro .masthead-seal::before{inset:8px}
-  .home-intro .masthead-seal::after{inset:9px}
-  .home-intro .masthead-name{font-size:clamp(1.05rem,4.9vw,1.9rem);letter-spacing:.12em;gap:.45em}
-  .home-intro .masthead-kicker{font-size:.62rem;letter-spacing:.185em;gap:.48rem}
+  .home-intro .masthead-seal{font-size:clamp(2.3rem,10.3vw,3.6rem);padding:.29em .44em .34em .55em;letter-spacing:.095em}
+  .home-intro .masthead-name{font-size:clamp(1.38rem,6.2vw,2.3rem);letter-spacing:.055em;gap:.4em}
+  .home-intro .masthead-kicker{font-size:.61rem;letter-spacing:.135em;gap:.45rem}
   .home-intro::before{background:linear-gradient(90deg,#061018f2,#06101880),linear-gradient(180deg,transparent,#071018 53%),url("lens-hero-cinematic.webp") 74% top/auto 390px no-repeat}
   .home-intro .hero-copy{padding:2.6rem 0 1.65rem}
   .home-intro .masthead{margin-bottom:1.75rem}
@@ -199,7 +165,7 @@
   <div class="shell hero-grid">
     <div class="hero-copy">
       <div class="masthead">
-        <p class="masthead-seal"><span class="masthead-metal">REVAAB</span></p>
+        <p class="masthead-seal">REVAAB</p>
         <p class="masthead-name">Reliability Lab</p>
         <p class="masthead-kicker">Independent <span aria-hidden="true">/</span> Human-led</p>
       </div>
