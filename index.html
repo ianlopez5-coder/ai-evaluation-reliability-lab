@@ -88,45 +88,77 @@
 .home-intro::before{background:linear-gradient(90deg,#061018 0%,#061018f7 26%,#06101890 53%,#0710180d 88%),linear-gradient(0deg,#071018 0%,transparent 28%),url("lens-hero-cinematic.webp") center/cover no-repeat;filter:none;opacity:1}
 .home-intro::after{animation:none;opacity:.48}
 .home-intro .hero-copy{padding:clamp(3.6rem,7vw,6.65rem) 0;max-width:none;min-width:0}
-/* REVAAB | Sculpted brass signature. Deliberate spacing, architectural frame. */
-.home-intro .masthead{width:max-content;max-width:100%;text-align:center;margin:0 0 clamp(2rem,4vw,3.5rem)}
+/* REVAAB | forged gold, precision-cut frame. The lockup is live HTML, not artwork. */
+.home-intro .masthead{
+  width:min(100%,41rem);text-align:center;margin:0 0 clamp(2rem,3.6vw,3.2rem);
+}
 .home-intro .masthead-seal{
-  display:block;position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
-  width:100%;max-width:100%;white-space:nowrap;margin:0;
-  padding:.31em .52em .36em .65em;border:1px solid #e6c27a;border-radius:3px;
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
+  width:100%;box-sizing:border-box;min-width:0;white-space:nowrap;overflow:hidden;margin:0;
+  padding:.34em .36em .44em .43em;border:2px solid transparent;border-radius:5px;
   background:
-    linear-gradient(150deg,#ffe6ab24,transparent 29%,#5b360d40 62%,#ffe6ab1a),
-    repeating-linear-gradient(0deg,#fff3bc06 0px,#fff3bc06 1px,#613b0d06 1px,#613b0d06 3px),
-    linear-gradient(130deg,#513411 0%,#9a6e2c 23%,#745020 55%,#432c11 100%);
-  color:#ffe9af;
-  font:700 clamp(2.6rem,6.2vw,6rem)/1.04 Georgia,"Times New Roman",serif;
-  letter-spacing:.105em;
-  text-shadow:0 -1px 0 #fff7dd,1px 1px 0 #d9a24b,2px 2px 0 #b4772b,3px 3px 0 #7e4c17,4px 4px 0 #55320a,5px 6px 6px #261609b8,0 1px 1px #fff7d54d;
-  box-shadow:0 0 0 1px #ad8043,0 0 0 4px #31261c,0 0 0 5px #c69e5e55,0 18px 38px #0009,inset 0 0 0 3px #d3ad6740,inset 0 2px 2px #fff1bf96,inset 0 -3px 3px #160e04ab
+    radial-gradient(ellipse at 47% 0%,#cc9b471c,transparent 65%) padding-box,
+    repeating-linear-gradient(0deg,#fff2ba06 0px,#fff2ba06 1px,#00000007 1px,#00000007 3px) padding-box,
+    linear-gradient(125deg,#16222a 0%,#252a2b 24%,#111b24 53%,#0c141c 100%) padding-box,
+    linear-gradient(145deg,#fff0bf 0%,#b58742 19%,#eac47b 36%,#6b421c 62%,#f9dc9b 85%,#8c6229 100%) border-box;
+  color:#f9e4ac;
+  font:850 clamp(3.6rem,7.7vw,7.25rem)/1 var(--display,system-ui,sans-serif);
+  letter-spacing:.045em;
+  box-shadow:0 0 0 1px #fbdfa675,0 0 0 5px #080f18,0 0 0 6px #cdac6470,
+    0 0 35px #c8994833,0 18px 40px #000b,inset 0 0 0 5px #0b141d,
+    inset 0 0 0 6px #c79b5266,inset 0 2px 2px #ffe4ab8a,inset 0 -5px 7px #000c;
 }
 .home-intro .masthead-seal::before{
-  position:absolute;content:"";pointer-events:none;inset:5px;border:1px solid #efca785e;border-radius:1px;z-index:-1;
-  background:linear-gradient(135deg,transparent 31%,#fff4cf15 45%,#fff7d14d 50%,#fff0c715 55%,transparent 69%) 130% 0/260% 100% no-repeat;
-  animation:revaab-metal-glint 2.2s .15s ease-out 1 both
+  position:absolute;content:"";pointer-events:none;inset:11px;border-radius:1px;z-index:-1;
+  background:
+    linear-gradient(95deg,#ffe7b822,transparent 48%) left top/47% 1px no-repeat,
+    linear-gradient(90deg,transparent,#ffe7b822) right bottom/47% 1px no-repeat,
+    linear-gradient(140deg,transparent 32%,#f3d9950b 50%,transparent 68%) center/100% 100% no-repeat;
 }
 .home-intro .masthead-seal::after{
-  content:"";pointer-events:none;position:absolute;inset:8px;z-index:-1;border-radius:0;
-  background:linear-gradient(#ffe5a8,#ffe5a8) left top/16px 1px no-repeat,linear-gradient(#ffe5a8,#ffe5a8) left top/1px 16px no-repeat,linear-gradient(#ffe5a8,#ffe5a8) right top/16px 1px no-repeat,linear-gradient(#ffe5a8,#ffe5a8) right top/1px 16px no-repeat,linear-gradient(#cda05b,#cda05b) left bottom/16px 1px no-repeat,linear-gradient(#cda05b,#cda05b) left bottom/1px 16px no-repeat,linear-gradient(#cda05b,#cda05b) right bottom/16px 1px no-repeat,linear-gradient(#cda05b,#cda05b) right bottom/1px 16px no-repeat
+  content:"";pointer-events:none;position:absolute;inset:12px;z-index:-1;
+  background:
+    linear-gradient(#ffe5ad,#b47e39) left top/2px 19px no-repeat,linear-gradient(90deg,#ffe5ad,#b47e39) left top/19px 2px no-repeat,
+    linear-gradient(#ffe5ad,#b47e39) right top/2px 19px no-repeat,linear-gradient(90deg,#b47e39,#ffe5ad) right top/19px 2px no-repeat,
+    linear-gradient(#957344,#f5da98) left bottom/2px 19px no-repeat,linear-gradient(90deg,#f5da98,#957344) left bottom/19px 2px no-repeat,
+    linear-gradient(#957344,#f5da98) right bottom/2px 19px no-repeat,linear-gradient(90deg,#957344,#f5da98) right bottom/19px 2px no-repeat;
 }
-@keyframes revaab-metal-glint{0%{background-position:170% 0}100%{background-position:-70% 0}}
-@media(prefers-reduced-motion:reduce){.home-intro .masthead-seal::before{animation:none;background:none}}
+.home-intro .masthead-metal{
+  display:block;color:#f9e4ac;font-weight:850;
+  text-shadow:0 -1px #fff4cf,1px 1px #bd934d,2px 2px #8c632d,3px 3px #563813,4px 4px #3b240e,5px 7px 4px #000b;
+}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+  .home-intro .masthead-metal{
+    background:linear-gradient(180deg,#fff9db 0%,#f5dca0 18%,#ba8740 42%,#fff1c4 48%,#ffe3a4 58%,#bf8d42 79%,#91703d 100%);
+    background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:none;
+    -webkit-text-fill-color:transparent;-webkit-text-stroke:.45px #f9dda491;
+    filter:drop-shadow(0 1px #ae782f) drop-shadow(0 2px #6a481c) drop-shadow(0 4px #35200b) drop-shadow(0 5px 4px #000b) drop-shadow(0 0 14px #eec77528);
+  }
+}
 .home-intro .masthead-name{
-  display:flex;align-items:center;justify-content:center;gap:.6em;margin:.65em 0 0;
-  color:#fff1d7;font:400 clamp(1.65rem,3vw,3rem)/1.15 Optima,Candara,"Segoe UI",Arial,sans-serif;
-  letter-spacing:.075em;text-shadow:0 2px 16px #0008;white-space:nowrap
+  display:flex;align-items:center;justify-content:center;gap:.65em;margin:.78em 0 0;
+  color:#fff0d1;font:600 clamp(1.35rem,2.8vw,2.75rem)/1.13 var(--display,system-ui,sans-serif);
+  letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;text-shadow:0 0 18px #e4bd8140,0 2px 10px #000b;
 }
-.home-intro .masthead-name::before,.home-intro .masthead-name::after{content:"";height:1px;flex:1;min-width:12px;background:linear-gradient(90deg,transparent,#d5ad68)}
-.home-intro .masthead-name::after{background:linear-gradient(90deg,#d5ad68,transparent)}
-.home-intro .masthead-kicker{display:flex;align-items:center;justify-content:center;gap:.62rem;margin:.72rem 0 0;color:#a0ffeb;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.19em}
+.home-intro .masthead-name::before,.home-intro .masthead-name::after{
+  content:"";height:1px;flex:1;min-width:9px;background:linear-gradient(90deg,transparent,#e0b975 90%);
+}
+.home-intro .masthead-name::after{background:linear-gradient(90deg,#e0b975,transparent)}
+.home-intro .masthead-kicker{
+  display:flex;align-items:center;justify-content:center;gap:.75rem;margin:.72rem 0 0;
+  color:#a0ffeb;font-size:.7rem;font-weight:720;text-transform:uppercase;letter-spacing:.25em;
+}
 .home-intro .masthead-kicker::before{content:none}
 .home-intro .masthead-kicker span{color:#d9bc82}
-.home-intro h1{margin:0 0 .8rem;font-size:clamp(1.95rem,3.45vw,3.3rem);line-height:1.02;letter-spacing:-.052em}
+.home-intro h1{
+  margin:0 0 1rem;font-size:clamp(2.25rem,3.7vw,3.65rem);line-height:1.02;letter-spacing:-.05em
+}
 .home-intro h1 span{display:block;color:#a0ffeb}
+@media(forced-colors:active){
+  .home-intro .masthead-seal{border:2px solid CanvasText;background:Canvas}
+  .home-intro .masthead-metal{color:CanvasText;-webkit-text-fill-color:CanvasText;-webkit-text-stroke:0;background:none;filter:none;text-shadow:none}
+  .home-intro .masthead-name,.home-intro .masthead-kicker{color:CanvasText}
+}
 .home-intro .lead{margin:0;max-width:52ch;font-size:clamp(.98rem,1.5vw,1.16rem);line-height:1.58}
 .home-intro .actions{gap:.6rem;margin:1.35rem 0 0;align-items:center}
 .home-intro .actions .button{min-height:46px}
@@ -144,9 +176,11 @@
   .home-nav .nav-links{gap:0 .6rem;font-size:.79rem}
   .home-nav .nav-links .button.small{min-height:44px}
   .home-nav .brand-lockup small{display:none}
-  .home-intro .masthead-seal{font-size:clamp(2.3rem,10.3vw,3.6rem);padding:.29em .44em .34em .55em;letter-spacing:.095em}
-  .home-intro .masthead-name{font-size:clamp(1.38rem,6.2vw,2.3rem);letter-spacing:.055em;gap:.4em}
-  .home-intro .masthead-kicker{font-size:.61rem;letter-spacing:.135em;gap:.45rem}
+  .home-intro .masthead-seal{font-size:clamp(2.55rem,10.5vw,4.9rem);padding:.38em .31em .46em .37em}
+  .home-intro .masthead-seal::before{inset:8px}
+  .home-intro .masthead-seal::after{inset:9px}
+  .home-intro .masthead-name{font-size:clamp(1.05rem,4.9vw,1.9rem);letter-spacing:.12em;gap:.45em}
+  .home-intro .masthead-kicker{font-size:.62rem;letter-spacing:.185em;gap:.48rem}
   .home-intro::before{background:linear-gradient(90deg,#061018f2,#06101880),linear-gradient(180deg,transparent,#071018 53%),url("lens-hero-cinematic.webp") 74% top/auto 390px no-repeat}
   .home-intro .hero-copy{padding:2.6rem 0 1.65rem}
   .home-intro .masthead{margin-bottom:1.75rem}
@@ -165,7 +199,7 @@
   <div class="shell hero-grid">
     <div class="hero-copy">
       <div class="masthead">
-        <p class="masthead-seal">REVAAB</p>
+        <p class="masthead-seal"><span class="masthead-metal">REVAAB</span></p>
         <p class="masthead-name">Reliability Lab</p>
         <p class="masthead-kicker">Independent <span aria-hidden="true">/</span> Human-led</p>
       </div>
@@ -199,7 +233,7 @@
 <article class="step"><div class="node"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v5M12 16h.01"/></svg></div><h3>Screen</h3><p>Flag potential safety, privacy and customer experience concerns.</p></article>
 <article class="step"><div class="node"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6m-6 4 2 2 4-4"/></svg></div><h3>Review</h3><p>A human adjudicates findings and produces actionable recommendations.</p></article>
 </div></div></section>
-<span id="pilot"></span><section id="plans" class="section alt" aria-labelledby="plans-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">Independent · Human-led</p><h2 id="plans-title">REVAAB Labs subscription plans</h2></div><p>Preview four planned monthly reviews for customer support AI.</p></div><p id="plan-interest-note" class="plan-interest-note"><strong>Pre-launch:</strong> Register interest by email. No payment or signup required.</p><div class="plan-grid"><article class="card" id="plan-starter"><h3>Starter</h3><p class="plan-price"><strong>$49.99</strong> <span>USD / month</span></p><ul class="checklist"><li>Up to 5 individual AI replies</li><li>1 workflow</li><li>One concise, evidence-linked scorecard.</li></ul><a class="button secondary" href="mailto:evaluationreliabilitylabs@gmail.com?subject=REVAAB%20Labs%20Starter%20pre-launch%20interest&amp;body=Hello%20REVAAB%20Labs%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20register%20interest%20in%20the%20Starter%20plan.%0D%0AWorkflow(s)%3A%0D%0AReview%20objective%3A%0D%0AReply%20contact%3A%0D%0A%0D%0ANon-confidential%20information%20only%2C%20please." aria-label="Register interest in Starter" aria-describedby="plan-interest-note">Register interest</a></article><article class="card" id="plan-team"><h3>Team</h3><p class="plan-price"><strong>$149</strong> <span>USD / month</span></p><ul class="checklist"><li>Up to 15 individual AI replies</li><li>Up to 2 workflows</li><li>Evidence-linked scorecard and prioritized fixes.</li></ul><a class="button secondary" href="mailto:evaluationreliabilitylabs@gmail.com?subject=REVAAB%20Labs%20Team%20pre-launch%20interest&amp;body=Hello%20REVAAB%20Labs%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20register%20interest%20in%20the%20Team%20plan.%0D%0AWorkflow(s)%3A%0D%0AReview%20objective%3A%0D%0AReply%20contact%3A%0D%0A%0D%0ANon-confidential%20information%20only%2C%20please." aria-label="Register interest in Team" aria-describedby="plan-interest-note">Register interest</a></article><article class="card plan-recommended" id="plan-release"><p class="eyebrow">Recommended for updates</p><h3>Release</h3><p class="plan-price"><strong>$349</strong> <span>USD / month</span></p><ul class="checklist"><li>Up to 30 matched scenarios (60 replies)</li><li>Up to 2 workflows</li><li>Before-and-after change report and prioritized fixes.</li></ul><a class="button secondary" href="mailto:evaluationreliabilitylabs@gmail.com?subject=REVAAB%20Labs%20Release%20pre-launch%20interest&amp;body=Hello%20REVAAB%20Labs%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20register%20interest%20in%20the%20Release%20plan.%0D%0AWorkflow(s)%3A%0D%0AReview%20objective%3A%0D%0AReply%20contact%3A%0D%0A%0D%0ANon-confidential%20information%20only%2C%20please." aria-label="Register interest in Release" aria-describedby="plan-interest-note">Register interest</a></article><article class="card" id="plan-portfolio"><h3>Portfolio</h3><p class="plan-price"><strong>$699</strong> <span>USD / month</span></p><ul class="checklist"><li>Up to 60 matched scenarios (120 replies)</li><li>Up to 4 workflows</li><li>Two review batches, grouped summary and prioritized fixes.</li></ul><a class="button secondary" href="mailto:evaluationreliabilitylabs@gmail.com?subject=REVAAB%20Labs%20Portfolio%20pre-launch%20interest&amp;body=Hello%20REVAAB%20Labs%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20register%20interest%20in%20the%20Portfolio%20plan.%0D%0AWorkflow(s)%3A%0D%0AReview%20objective%3A%0D%0AReply%20contact%3A%0D%0A%0D%0ANon-confidential%20information%20only%2C%20please." aria-label="Register interest in Portfolio" aria-describedby="plan-interest-note">Register interest</a></article></div><p class="sub">A <strong>matched scenario</strong> means testing the same customer situation before and after a change: one AI reply per version. After we agree the scope and handling, your team supplies the AI replies and approved policy references from synthetic or de-identified cases only. No production access or uploads are needed here.</p><p class="sub">Each button opens an email draft for you to review and send. There’s no commitment. We’ll confirm scope and terms separately if you decide to proceed.</p><p><a class="text-link" href="agents.html?service=five-reply-human-review#enquiry-title">Prefer to try us first? Request a one-time complimentary review of up to five synthetic replies in one workflow.</a></p></div></section><section id="review-services" class="section"><div class="shell"><div class="section-head"><div><p class="eyebrow">A practical starting point</p><h2>Start with one workflow.<br>Learn what matters.</h2></div><p>For AI developers, customer support teams and implementation partners who want an independent perspective before launch or after a policy change.</p></div><p class="sub">The free challenge is self-guided. Request a complimentary human-led introductory review of up to five synthetic replies from one workflow; larger reviews require agreed paid terms. <a class="text-link" href="agents.html?service=five-reply-human-review#enquiry-title">Request a complimentary five-reply introductory review.</a> An enquiry is not an order or payment commitment.</p><div class="offer"><article class="offer-main" id="response-qa-pilot"><p class="eyebrow">Legacy intake</p><h3>Independent AI response QA</h3><p class="sub">Older pilot links still work for an existing enquiry. For new work, use the subscription plans above.</p><ul class="checklist"><li>Scope agreed before review</li><li>Evidence-linked review and issue register</li><li>Prioritized recommendations and scorecard · <a class="text-link" href="sample-report.html">View illustrative sample</a></li><li>Optional re-test after approved corrections</li></ul></article><div class="offer-side"><article class="mini-card" id="pre-launch-review"><h3>Pre-launch review</h3><p>Check whether an AI assistant follows agreed policies and hands off when it needs to.</p><a class="text-link" href="agents.html?service=pre-launch-review#enquiry-title">Enquire about pre-launch review</a></article><article class="mini-card" id="regression-review"><h3>Regression review</h3><p>Compare responses before and after a prompt, policy or knowledge-base change.</p><a class="text-link" href="agents.html?service=regression-review#enquiry-title">Enquire about regression review</a></article><article class="mini-card" id="implementation-partnership"><h3>Implementation partnerships</h3><p>Give your client an independent review of one AI support workflow before handover.</p><a class="text-link" href="agents.html?service=implementation-partnership#enquiry-title">Enquire about a partnership</a></article></div></div></div></section>
+<span id="pilot"></span><section id="plans" class="section alt" aria-labelledby="plans-title"><div class="shell"><div class="section-head"><div><p class="eyebrow">Independent · Human-led</p><h2 id="plans-title">REVAAB Labs subscription plans</h2></div><p>Preview four planned monthly reviews for customer support AI.</p></div><p id="plan-interest-note" class="plan-interest-note"><strong>Pre-launch:</strong> Register interest by email. No payment or signup required. Use only synthetic or non-confidential examples; never include customer records, passwords, API keys or confidential policies in your email.</p><div class="plan-grid"><article class="card" id="plan-starter"><h3>Starter</h3><p class="plan-price"><strong>$49.99</strong> <span>USD / month</span></p><ul class="checklist"><li>Up to 5 individual AI replies</li><li>1 workflow</li><li>One concise, evidence-linked scorecard.</li></ul><a class="button secondary" href="mailto:evaluationreliabilitylabs@gmail.com?subject=REVAAB%20Labs%20Starter%20pre-launch%20interest&amp;body=Hello%20REVAAB%20Labs%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20register%20interest%20in%20the%20Starter%20plan.%0D%0AWorkflow(s)%3A%0D%0AReview%20objective%3A%0D%0AReply%20contact%3A%0D%0A%0D%0ANon-confidential%20information%20only%2C%20please." aria-label="Register interest in Starter" aria-describedby="plan-interest-note">Register interest</a></article><article class="card" id="plan-team"><h3>Team</h3><p class="plan-price"><strong>$149</strong> <span>USD / month</span></p><ul class="checklist"><li>Up to 15 individual AI replies</li><li>Up to 2 workflows</li><li>Evidence-linked scorecard and prioritized fixes.</li></ul><a class="button secondary" href="mailto:evaluationreliabilitylabs@gmail.com?subject=REVAAB%20Labs%20Team%20pre-launch%20interest&amp;body=Hello%20REVAAB%20Labs%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20register%20interest%20in%20the%20Team%20plan.%0D%0AWorkflow(s)%3A%0D%0AReview%20objective%3A%0D%0AReply%20contact%3A%0D%0A%0D%0ANon-confidential%20information%20only%2C%20please." aria-label="Register interest in Team" aria-describedby="plan-interest-note">Register interest</a></article><article class="card plan-recommended" id="plan-release"><p class="eyebrow">Recommended for updates</p><h3>Release</h3><p class="plan-price"><strong>$349</strong> <span>USD / month</span></p><ul class="checklist"><li>Up to 30 matched scenarios (60 replies)</li><li>Up to 2 workflows</li><li>Before-and-after change report and prioritized fixes.</li></ul><a class="button secondary" href="mailto:evaluationreliabilitylabs@gmail.com?subject=REVAAB%20Labs%20Release%20pre-launch%20interest&amp;body=Hello%20REVAAB%20Labs%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20register%20interest%20in%20the%20Release%20plan.%0D%0AWorkflow(s)%3A%0D%0AReview%20objective%3A%0D%0AReply%20contact%3A%0D%0A%0D%0ANon-confidential%20information%20only%2C%20please." aria-label="Register interest in Release" aria-describedby="plan-interest-note">Register interest</a></article><article class="card" id="plan-portfolio"><h3>Portfolio</h3><p class="plan-price"><strong>$699</strong> <span>USD / month</span></p><ul class="checklist"><li>Up to 60 matched scenarios (120 replies)</li><li>Up to 4 workflows</li><li>Two review batches, grouped summary and prioritized fixes.</li></ul><a class="button secondary" href="mailto:evaluationreliabilitylabs@gmail.com?subject=REVAAB%20Labs%20Portfolio%20pre-launch%20interest&amp;body=Hello%20REVAAB%20Labs%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20register%20interest%20in%20the%20Portfolio%20plan.%0D%0AWorkflow(s)%3A%0D%0AReview%20objective%3A%0D%0AReply%20contact%3A%0D%0A%0D%0ANon-confidential%20information%20only%2C%20please." aria-label="Register interest in Portfolio" aria-describedby="plan-interest-note">Register interest</a></article></div><p class="sub">A <strong>matched scenario</strong> means testing the same customer situation before and after a change: one AI reply per version. After we agree the scope and handling, your team supplies the AI replies and approved policy references from synthetic or de-identified cases only. No production access or uploads are needed here.</p><p class="sub">Each button opens an email draft for you to review and send. There’s no commitment. We’ll confirm scope and terms separately if you decide to proceed.</p><p><a class="text-link" href="agents.html?service=five-reply-human-review#enquiry-title">Prefer to try us first? Request a one-time complimentary review of up to five synthetic replies in one workflow.</a></p></div></section><section id="review-services" class="section"><div class="shell"><div class="section-head"><div><p class="eyebrow">A practical starting point</p><h2>Start with one workflow.<br>Learn what matters.</h2></div><p>For AI developers, customer support teams and implementation partners who want an independent perspective before launch or after a policy change.</p></div><p class="sub">The free challenge is self-guided. Request a complimentary human-led introductory review of up to five synthetic replies from one workflow; larger reviews require agreed paid terms. <a class="text-link" href="agents.html?service=five-reply-human-review#enquiry-title">Request a complimentary five-reply introductory review.</a> An enquiry is not an order or payment commitment.</p><div class="offer"><article class="offer-main" id="response-qa-pilot"><p class="eyebrow">Legacy intake</p><h3>Independent AI response QA</h3><p class="sub">Older pilot links still work for an existing enquiry. For new work, use the subscription plans above.</p><ul class="checklist"><li>Scope agreed before review</li><li>Evidence-linked review and issue register</li><li>Prioritized recommendations and scorecard · <a class="text-link" href="sample-report.html">View illustrative sample</a></li><li>Optional re-test after approved corrections</li></ul></article><div class="offer-side"><article class="mini-card" id="pre-launch-review"><h3>Pre-launch review</h3><p>Check whether an AI assistant follows agreed policies and hands off when it needs to.</p><a class="text-link" href="agents.html?service=pre-launch-review#enquiry-title">Enquire about pre-launch review</a></article><article class="mini-card" id="regression-review"><h3>Regression review</h3><p>Compare responses before and after a prompt, policy or knowledge-base change.</p><a class="text-link" href="agents.html?service=regression-review#enquiry-title">Enquire about regression review</a></article><article class="mini-card" id="implementation-partnership"><h3>Implementation partnerships</h3><p>Give your client an independent review of one AI support workflow before handover.</p><a class="text-link" href="agents.html?service=implementation-partnership#enquiry-title">Enquire about a partnership</a></article></div></div></div></section>
 <section class="section"><div class="shell"><div style="text-align:center"><p class="eyebrow">Frequently asked questions</p><h2>Built around accountability.</h2></div><div class="faq"><details><summary>Is our system an automatic truth detector?</summary><p>No. Our evaluator is a rules-based review aid with known limitations. Human reviewers must check the evidence and the full response, and retain final decision authority.</p></details><details><summary>Do you need access to production customer data?</summary><p>No for an initial pilot. We can start with agreed fictional scenarios and approved reference materials, without access to a live system or personal information.</p></details><details><summary>What do we receive?</summary><p>A scoped executive summary, evidence-linked issue register, professional PDF and structured JSON where agreed, with prioritized recommendations. Retesting can be agreed separately.</p></details><details><summary>Can our team license or access the evaluation engine?</summary><p>The engine is proprietary and not publicly distributed. We offer a human-led assessment service rather than open access to the implementation.</p></details></div></div></section>
 <section class="section" style="padding-top:0"><div class="shell"><div class="cta-panel"><p class="eyebrow">AI Evaluation &amp; Reliability Lab</p><h2>Know what to investigate.<br><span class="accent">Improve what comes next.</span></h2><p>Let's discuss a practical, human-led review of a customer-facing AI workflow.</p><div class="actions"><a href="agents.html#practice" class="button">Try the practice challenge</a><a href="sample-report.html" class="button secondary">Explore sample reports</a><a class="button secondary" href="mailto:evaluationreliabilitylabs@gmail.com?subject=AI%20Reliability%20Lab%20pilot%20enquiry">Email us about a review</a><button type="button" class="button secondary" id="copy-pilot-email" style="display:none" hidden>Copy email</button></div><p style="overflow-wrap:anywhere"><strong id="pilot-email-address">evaluationreliabilitylabs@gmail.com</strong><span id="pilot-email-status" role="status"></span></p><p style="font-size:.82rem;margin-bottom:0">Use your email app or copy the address into webmail. Please do not include confidential information or customer records in your first message.</p><p class="external-notice"><a href="https://github.com/ianlopez5-coder/ai-evaluation-reliability-lab" class="text-link" target="_blank" rel="noopener noreferrer">Public GitHub showcase (external site) ↗</a> · GitHub account and notification preferences apply on GitHub. Browsing this website does not require registration or subscription.</p></div></div></section>
 </main><footer class="footer"><div class="shell footer-row"><span>© 2026 AI Evaluation &amp; Reliability Lab · Global</span><a href="agents.html">Agent discovery</a><a href="#home">Back to top</a><span>Human reviewers have final authority.</span></div></footer>
