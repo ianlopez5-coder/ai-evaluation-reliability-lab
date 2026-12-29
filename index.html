@@ -155,6 +155,37 @@
   .home-intro .free-review-link{flex-basis:100%}
   .home-intro .hero-resources{margin-top:.2rem}
 }
+
+/* Reliability Lens: restore the original orbit detail without replacing the artwork. */
+.home-intro::before{
+  background:linear-gradient(90deg,#061018 0%,#061018f7 23%,#061018b8 40%,#06101836 59%,#06101800 83%),linear-gradient(0deg,#071018 0%,#07101822 13%,transparent 35%),url("lens-hero-cinematic.webp") center center/cover no-repeat;
+  filter:saturate(1.12) brightness(1.09);
+}
+.home-intro::after{background:radial-gradient(ellipse at 77% 52%,#36ffcf17,transparent 33%),radial-gradient(ellipse at 93% 23%,#236dff15,transparent 32%);opacity:.72}
+.home-intro .hero-orbit{
+  left:78%;right:auto;top:51%;width:min(42vw,510px);transform:translate(-50%,-50%) rotate(30deg) scaleX(.69);
+  opacity:.52;filter:drop-shadow(0 0 9px #5dffdc66);z-index:0;
+}
+.home-intro .hero-orbit i{border-color:#78ffdd50;box-shadow:0 0 12px #5cf8dc28,inset 0 0 12px #54f3db18}
+.home-intro .hero-orbit i:nth-child(2){border-color:#f8dc9b9c;animation:orbital-rotation 44s linear infinite}
+.home-intro .hero-orbit i:nth-child(3){border-color:#76c8ff91;animation:orbital-rotation 36s linear infinite reverse}
+.home-intro .hero-caption{position:relative;z-index:1}
+@media(max-width:920px) and (min-width:601px){
+  .home-intro .hero-orbit{left:83%;top:48%;width:47vw;opacity:.30}
+  .home-intro::before{background-position:66% center}
+}
+@media(max-width:600px){
+  .home-intro{--lens-height:clamp(220px,68vw,340px)}
+  .home-intro::before{
+    background:linear-gradient(180deg,transparent 0%,#0710180d 55%,#071018b5 85%,#071018 100%) top/100% var(--lens-height) no-repeat,url("lens-hero-cinematic.webp") right top/auto var(--lens-height) no-repeat;
+    filter:saturate(1.11) brightness(1.07);
+  }
+  .home-intro::after{background:radial-gradient(ellipse at 72% 12%,#31ffc41a,transparent 27%);opacity:.6}
+  .home-intro .hero-copy{padding-top:calc(var(--lens-height) - .65rem)}
+  .home-intro .hero-orbit{left:73%;top:calc(var(--lens-height) * .51);width:calc(var(--lens-height) * .79);opacity:.35}
+  .home-intro .hero-caption{justify-items:start;text-align:left;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){.home-intro .hero-orbit i{animation:none!important}}
 </style>
 </head>
 <body>
@@ -178,6 +209,7 @@
       </div>
       <p class="hero-resources"><a class="text-link" href="reports/refund-status.html">See a sample refund audit</a><a class="text-link" href="ai-customer-support-testing-checklist.html">AI customer support testing checklist</a></p>
     </div>
+    <div class="hero-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="hero-caption"><span class="lens-label">THE RELIABILITY LENS</span><span>Built for humans · Accessible to AI agents · Governed by evidence</span></div>
   </div>
 </div>
