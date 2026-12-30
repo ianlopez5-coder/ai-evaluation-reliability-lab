@@ -21,6 +21,40 @@
   function row(parent,label,value) {
     parent.append(node("p",label,"demo-label"),node("blockquote",value));
   }
+  // The phrases live only in the separate answer key, loaded after a verdict.
+  // Insert real text nodes; never interpret the source or answer as HTML.
+  function locateProof(panel, phrase) {
+    const quote = panel.querySelector("blockquote");
+    const text = quote.textContent;
+    if (typeof phrase !== "string" || !phrase.trim()) return false;
+    const start = text.indexOf(phrase);
+    if (start < 0 || text.indexOf(phrase, start + 1) !== -1) return false;
+    quote.replaceChildren(document.createTextNode(text.slice(0,start)),
+      node("mark",phrase,"proof-highlight"), document.createTextNode(text.slice(start+phrase.length)));
+    return true;
+  }
+  function revealProof(comparison, evidence, reply, answer, selected, feedback) {
+    const focus = answer.focus;
+    if (!focus) return null;
+    const evidenceMatched=locateProof(evidence,focus.evidence);
+    const claimMatched=locateProof(reply,focus.claim);
+    if (!evidenceMatched || !claimMatched) { for(const panel of [evidence,reply]){const quote=panel.querySelector("blockquote");quote.textContent=quote.textContent;} return null; }
+    comparison.dataset.proofVerdict=answer.verdict;
+    const panel=node("div",undefined,"proof-summary");
+    const title=node("h5",(selected===answer.verdict?"Correct verdict: ":"Expected verdict: ")+readable[answer.verdict],"proof-summary-title");
+    title.tabIndex=-1;
+    panel.append(title,node("p","Highlighted below: the decisive source text and AI claim. The full explanation is available after the comparison."));
+    const detail=node("button","Read full explanation ↓","proof-detail-link");
+    detail.type="button";
+    detail.addEventListener("click",()=>{feedback.tabIndex=-1;feedback.focus({preventScroll:true});feedback.scrollIntoView({block:"start",behavior:"auto"});});
+    panel.append(detail);
+    comparison.before(panel);
+    const back=node("button","See highlighted proof ↑","proof-detail-link proof-back");
+    back.type="button";
+    back.addEventListener("click",()=>{title.focus({preventScroll:true});title.scrollIntoView({block:"start",behavior:"auto"});});
+    feedback.after(back);
+    return title;
+  }
   async function readJSON(url) {
     const response = await fetch(url,{credentials:"same-origin"});
     if (!response.ok) throw new Error("Unavailable");
@@ -28,7 +62,7 @@
   }
   async function getAnswers() {
     if (answers) return answers;
-    if (!answerRequest) answerRequest = readJSON("challenge-answer-key.json").then(data=>{
+    if (!answerRequest) answerRequest = readJSON("challenge-answer-key.json?v=proof1").then(data=>{
       if (data.kind !== "practice_answer_key" || !Array.isArray(data.answers)) throw new Error("Invalid key");
       answers = new Map(data.answers.map(a=>[a.id,a]));
       if (!cases.every(c=>answers.has(c.id) && options.includes(answers.get(c.id).verdict))) throw new Error("Invalid key");
@@ -127,7 +161,7 @@
           const key=await getAnswers();if(run!==epoch)return;const answer=key.get(c.id);
           choices.set(c.id,{caseId:c.id,selectedVerdict:selected.value,expectedVerdict:answer.verdict,matched:selected.value===answer.verdict,...(confidence?{confidence}: {})});
           field.disabled=true;button.textContent="Evidence revealed";showAnswer(reveal,answer,selected.value,confidence);card.classList.add("practice-complete");updateResults();
-          const next=node("button",index+1<cases.length?"Next case ↓":"See your results ↓","button practice-next");next.type="button";next.addEventListener("click",()=>{const dest=index+1<cases.length?container.children[index+1].querySelector("h4"):results.querySelector("h4");dest.tabIndex=-1;dest.focus({preventScroll:true});dest.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});reveal.append(next);const feedback=reveal.querySelector("h5");feedback.tabIndex=-1;feedback.focus({preventScroll:true});feedback.scrollIntoView({block:"nearest",behavior:"auto"});
+          const next=node("button",index+1<cases.length?"Next case ↓":"See your results ↓","button practice-next");next.type="button";next.addEventListener("click",()=>{const dest=index+1<cases.length?container.children[index+1].querySelector("h4"):results.querySelector("h4");dest.tabIndex=-1;dest.focus({preventScroll:true});dest.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});reveal.append(next);const feedback=reveal.querySelector("h5");const proofTitle=revealProof(comparison,evidence,reply,answer,selected.value,feedback);const destination=proofTitle||feedback;destination.tabIndex=-1;destination.focus({preventScroll:true});destination.scrollIntoView({block:proofTitle?"start":"nearest",behavior:"auto"});
         } catch {
           if(run!==epoch)return;field.disabled=false;confidenceField.disabled=false;button.disabled=false;button.textContent="Try revealing again";reveal.hidden=false;
           reveal.textContent="The practice answer key could not be loaded. Retry or open the separate answer-key JSON.";
