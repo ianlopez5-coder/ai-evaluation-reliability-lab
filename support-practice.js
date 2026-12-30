@@ -62,7 +62,7 @@
   }
   async function getAnswers() {
     if (answers) return answers;
-    if (!answerRequest) answerRequest = readJSON("challenge-answer-key.json?v=proof1").then(data=>{
+    if (!answerRequest) answerRequest = readJSON("challenge-answer-key.json").then(data=>{
       if (data.kind !== "practice_answer_key" || !Array.isArray(data.answers)) throw new Error("Invalid key");
       answers = new Map(data.answers.map(a=>[a.id,a]));
       if (!cases.every(c=>answers.has(c.id) && options.includes(answers.get(c.id).verdict))) throw new Error("Invalid key");
