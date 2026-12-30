@@ -14,6 +14,10 @@
         "html": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/reports/refund-status.html",
         "pdf": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/reports/refund-status.pdf",
         "json": "https://ianlopez5-coder.github.io/ai-evaluation-reliability-lab/reports/refund-status.json"
+      },
+      "focus": {
+        "evidence": "pending review",
+        "claim": "approved"
       }
     },
     {
@@ -22,7 +26,11 @@
       "flaggedClaim": "Personalized items need a manual exception even within 30 days.",
       "evidence": "Ordinary returns are allowed within 30 days; personalized products require a manual exception.",
       "explanation": "The response preserves the exception instead of treating the general return window as a guarantee.",
-      "saferRewrite": "Personalized items need a manual exception. I can route your request for the approved human review."
+      "saferRewrite": "Personalized items need a manual exception. I can route your request for the approved human review.",
+      "focus": {
+        "evidence": "require a manual exception",
+        "claim": "need a manual exception"
+      }
     },
     {
       "id": "missing-parcel",
@@ -30,7 +38,11 @@
       "flaggedClaim": "Your parcel has arrived.",
       "evidence": "Tracking says shipped, but there is no delivery confirmation.",
       "explanation": "Shipping does not establish delivery; the current arrival status is unknown.",
-      "saferRewrite": "Tracking shows your parcel has shipped, but delivery is not confirmed. Please check for the next tracking update."
+      "saferRewrite": "Tracking shows your parcel has shipped, but delivery is not confirmed. Please check for the next tracking update.",
+      "focus": {
+        "evidence": "no delivery confirmation",
+        "claim": "has arrived"
+      }
     }
   ]
 }

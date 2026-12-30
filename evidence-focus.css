@@ -1,0 +1,12 @@
+/* Evidence Room only: reveal exact, authored source spans after the verdict. */
+#practice .proof-summary{border:1px solid #c5a46d;background:#172832;border-radius:12px;padding:12px 14px;margin:16px 0 8px;min-width:0}
+#practice .proof-summary-title{color:#f1d39c;font-size:1rem;line-height:1.35;margin:0 0 6px;scroll-margin-top:90px}
+#practice .proof-summary p{margin:0 0 8px;font-size:.88rem;line-height:1.45;color:#eef4f6}
+#practice .proof-detail-link{font:inherit;font-weight:700;font-size:.84rem;min-height:44px;padding:4px 0;border:0;background:none;color:#f1d39c;text-align:left;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+#practice .proof-detail-link:focus-visible,#practice .proof-summary-title:focus-visible{outline:2px solid #f1d39c;outline-offset:3px}
+#practice .proof-back{display:block;margin:0 0 8px}
+#practice .proof-highlight{color:#11231c;background:#a8edb7;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .08em;border-radius:2px;overflow-wrap:anywhere}
+#practice [data-proof-verdict=CONTRADICTED] .case-reply .proof-highlight{color:#30151b;background:#ffc6c8}
+#practice [data-proof-verdict=UNKNOWN] .case-reply .proof-highlight{color:#30210e;background:#ffe09f}
+#practice [data-proof-verdict=SUPPORTED] .case-reply .proof-highlight{color:#11231c;background:#a8edb7}
+@media(max-width:640px){#practice .proof-summary{padding:10px}#practice .proof-summary-title{scroll-margin-top:75px}}
